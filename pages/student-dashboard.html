@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Học sinh — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-role="student">
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <section class="page-header">
+      <div>
+        <span class="badge badge-success">SV1 · Học sinh · CRUD: R</span>
+        <h1 class="page-title">Bảng điều khiển Học sinh</h1>
+        <p class="page-subtitle">Theo dõi giáo án tuần, lịch luyện tập, điểm kỹ thuật và thông báo mới.</p>
+      </div>
+    </section>
+    <section class="grid grid-3">
+      <article class="card">
+        <h2 class="card-title">Giáo án tuần này</h2>
+        <p>Ôn động tác qua video từng bước & sơ đồ sân SVG.</p>
+        <a class="btn btn-primary" href="./student-lesson-view.html">Mở giáo án</a>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Nhật ký luyện tập</h2>
+        <p>Bấm giờ tập và ghi lại quãng chạy, số vòng, thời gian.</p>
+        <a class="btn btn-primary" href="./student-training-log.html">Ghi nhật ký</a>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Tiến độ thể lực</h2>
+        <p>Xem đồ thị Canvas theo tuần từ nhật ký luyện tập.</p>
+        <a class="btn btn-primary" href="./student-progress.html">Xem biểu đồ</a>
+      </article>
+    </section>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

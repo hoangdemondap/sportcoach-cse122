@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cài đặt — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <article class="card">
+      <span class="badge badge-danger">SV3 · Màn hình dùng chung</span>
+      <h1 class="page-title">Cài đặt hệ thống</h1>
+      <p class="page-subtitle">Chuyển đổi chế độ Sáng/Tối và đặt lại dữ liệu LocalStorage.</p>
+      <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
+        <button class="btn btn-primary" id="toggle-theme" type="button">Đổi giao diện Sáng / Tối</button>
+        <button class="btn btn-danger" id="reset-cache" type="button">Khôi phục dữ liệu mẫu db.json</button>
+      </div>
+    </article>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.getElementById("toggle-theme").addEventListener("click", () => {
+      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      localStorage.setItem("sportcoach_theme", next);
+      SportCoachUI.showToast(`Đã chuyển sang chế độ ${next === "dark" ? "Tối" : "Sáng"}.`);
+    });
+    document.getElementById("reset-cache").addEventListener("click", () => {
+      SportCoachAPI.resetLocalCache();
+      SportCoachUI.showToast("Đã xóa cache cục bộ. Dữ liệu sẽ nạp lại từ db.json.");
+    });
+  </script>
+</body>
+</html>

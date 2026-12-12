@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCoach — Hệ thống hỗ trợ giảng dạy và học tập Giáo dục thể chất</title>
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/responsive.css" />
+</head>
+<body data-role="visitor">
+  <header id="app-header" class="site-header"></header>
+
+  <main class="page-main container">
+    <section class="page-header">
+      <div>
+        <h1 class="page-title">SportCoach — BTL-32 (CSE122)</h1>
+        <p class="page-subtitle">Hệ thống hỗ trợ giảng dạy và học tập môn Giáo dục thể chất (Frontend · Mock API).</p>
+      </div>
+      <a class="btn btn-primary" href="./pages/login.html">Đăng nhập / Chọn vai trò nhanh</a>
+    </section>
+
+    <section class="grid grid-2" aria-label="Điều hướng nhanh theo vai trò">
+      <article class="card">
+        <span class="badge badge-neutral">SV1 phụ trách</span>
+        <h2 class="card-title">Vai trò Khách (3 màn hình)</h2>
+        <p>Xem giới thiệu các môn thể thao, xem thử video động tác công khai và gửi góp ý bài tập.</p>
+        <ul>
+          <li><a href="./pages/visitor-sport-overview.html">visitor-sport-overview.html</a></li>
+          <li><a href="./pages/visitor-clip-preview.html">visitor-clip-preview.html</a></li>
+          <li><a href="./pages/visitor-sport-feedback.html">visitor-sport-feedback.html</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-success">SV1 phụ trách</span>
+        <h2 class="card-title">Vai trò Học sinh (4 màn hình)</h2>
+        <p>Học giáo án, xem video động tác từng bước + sơ đồ sân SVG, bấm giờ ghi nhật ký, xem đồ thị Canvas.</p>
+        <ul>
+          <li><a href="./pages/student-dashboard.html">student-dashboard.html</a></li>
+          <li><a href="./pages/student-lesson-view.html">student-lesson-view.html</a></li>
+          <li><a href="./pages/student-training-log.html">student-training-log.html</a></li>
+          <li><a href="./pages/student-progress.html">student-progress.html</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-warning">SV2 phụ trách</span>
+        <h2 class="card-title">Vai trò Giáo viên (5 màn hình)</h2>
+        <p>Soạn giáo án tuần + sơ đồ sân SVG, quản lý thư viện video, chấm điểm kỹ thuật và tổ chức giải đấu.</p>
+        <ul>
+          <li><a href="./pages/teacher-dashboard.html">teacher-dashboard.html</a></li>
+          <li><a href="./pages/teacher-lesson-plan.html">teacher-lesson-plan.html</a></li>
+          <li><a href="./pages/teacher-move-video.html">teacher-move-video.html</a></li>
+          <li><a href="./pages/teacher-skill-grading.html">teacher-skill-grading.html</a></li>
+          <li><a href="./pages/teacher-tournament.html">teacher-tournament.html</a></li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <span class="badge badge-danger">SV3 phụ trách</span>
+        <h2 class="card-title">Vai trò Quản trị viên (3 màn hình)</h2>
+        <p>Quản trị tổng thể hệ thống, quản lý tài khoản giáo viên/học sinh theo khối lớp, cấu hình môn & sân bãi.</p>
+        <ul>
+          <li><a href="./pages/admin-dashboard.html">admin-dashboard.html</a></li>
+          <li><a href="./pages/admin-user-management.html">admin-user-management.html</a></li>
+          <li><a href="./pages/admin-sport-config.html">admin-sport-config.html</a></li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="./js/api.js"></script>
+  <script src="./js/main.js"></script>
+</body>
+</html>

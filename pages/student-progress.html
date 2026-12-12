@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tiến độ thể lực — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-role="student">
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <section class="page-header">
+      <div>
+        <span class="badge badge-success">SV1 · Học sinh · CRUD: R · Mục 11 (Cách 3)</span>
+        <h1 class="page-title">Biểu đồ tiến độ thể lực (Canvas)</h1>
+        <p class="page-subtitle">Trực quan hóa quãng chạy theo tuần từ dữ liệu `trainingLogs` trong `db.json`.</p>
+      </div>
+    </section>
+    <article class="card">
+      <h2 class="card-title">Quãng đường chạy theo tuần (m)</h2>
+      <div id="progress-state"></div>
+      <canvas id="progress-canvas" width="900" height="320" style="width: 100%; max-width: 900px; display: block;"></canvas>
+    </article>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (async function () {
+      const stateEl = document.getElementById("progress-state");
+      const canvas = document.getElementById("progress-canvas");
+      const ctx = canvas.getContext("2d");
+      SportCoachUI.renderState(stateEl, "loading", "Đang tải dữ liệu biểu đồ...");
+      try {
+        const logs = (await SportCoachAPI.list("trainingLogs")).filter((l) => l.studentId === 1);
+        if (!logs.length) {
+          canvas.style.display = "none";
+          SportCoachUI.renderState(stateEl, "empty", "Chưa có nhật ký luyện tập nào.");
+          return;
+        }
+        stateEl.innerHTML = "";
+        const maxDist = Math.max(...logs.map((l) => l.distanceMeters), 1000);
+        const pad = 45;
+        const w = canvas.width - pad * 2;
+        const h = canvas.height - pad * 2;
+
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.strokeStyle = "#94a3b8";
+        ctx.beginPath();
+        ctx.moveTo(pad, pad);
+        ctx.lineTo(pad, pad + h);
+        ctx.lineTo(pad + w, pad + h);
+        ctx.stroke();
+
+        const barW = Math.min(60, w / logs.length / 1.8);
+        logs.forEach((log, i) => {
+          const x = pad + (w / logs.length) * (i + 0.5) - barW / 2;
+          const barH = (log.distanceMeters / maxDist) * (h - 20);
+          const y = pad + h - barH;
+          ctx.fillStyle = "#0f766e";
+          ctx.fillRect(x, y, barW, barH);
+          ctx.fillStyle = "#0f172a";
+          ctx.font = "13px sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText(`${log.distanceMeters}m`, x + barW / 2, y - 6);
+          ctx.fillText(`Tuần ${log.week}`, x + barW / 2, pad + h + 18);
+        });
+      } catch (err) {
+        canvas.style.display = "none";
+        SportCoachUI.renderState(stateEl, "error", "Lỗi khi vẽ biểu đồ tiến độ.");
+      }
+    })();
+  </script>
+</body>
+</html>

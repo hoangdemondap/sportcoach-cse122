@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giới thiệu bộ môn — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-role="visitor">
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <section class="page-header">
+      <div>
+        <span class="badge badge-neutral">SV1 · Khách · CRUD: R</span>
+        <h1 class="page-title">Giới thiệu môn Giáo dục thể chất</h1>
+        <p class="page-subtitle">Danh sách các môn thể thao phổ thông đang giảng dạy trên hệ thống SportCoach.</p>
+      </div>
+    </section>
+    <section id="sports-grid" class="grid grid-2" aria-live="polite"></section>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (async function () {
+      const container = document.getElementById("sports-grid");
+      SportCoachUI.renderState(container, "loading", "Đang tải danh sách môn thể thao...");
+      try {
+        const sports = await SportCoachAPI.list("sports");
+        if (!sports.length) {
+          SportCoachUI.renderState(container, "empty", "Chưa có môn thể thao nào.");
+          return;
+        }
+        container.innerHTML = sports
+          .map(
+            (s) => `
+          <article class="card">
+            <span class="badge ${s.status === "active" ? "badge-success" : "badge-neutral"}">${s.status}</span>
+            <h2 class="card-title">${s.name} (${s.code})</h2>
+            <p>${s.description}</p>
+            <p><strong>Số tiết/tuần:</strong> ${s.periodsPerWeek} · <strong>Thiết bị:</strong> ${s.equipment}</p>
+          </article>`
+          )
+          .join("");
+      } catch (err) {
+        SportCoachUI.renderState(container, "error", "Không thể tải dữ liệu môn thể thao.");
+      }
+    })();
+  </script>
+</body>
+</html>

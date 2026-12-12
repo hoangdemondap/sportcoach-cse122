@@ -1,0 +1,6 @@
+Figma / Canva Design Links — SportCoach (BTL-32)
+====================================================
+- Sitemap & User Flow: [Chèn link Figma/Canva tại đây]
+- Wireframe & Mockup Desktop (1440px): [Chèn link Figma/Canva tại đây]
+- Mockup Mobile / Responsive (375px): [Chèn link Figma/Canva tại đây]
+- UI Component Kit & States (Loading / Empty / Error / Disabled): [Chèn link Figma/Canva tại đây]

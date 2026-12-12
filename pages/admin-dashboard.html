@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tổng quan Quản trị viên — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-role="admin">
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <section class="page-header">
+      <div>
+        <span class="badge badge-danger">SV3 · Quản trị viên · CRUD: R</span>
+        <h1 class="page-title">Bảng điều khiển Quản trị viên</h1>
+        <p class="page-subtitle">Thống kê tài khoản, môn thể thao hoạt động, giáo án và nhật ký toàn trường.</p>
+      </div>
+    </section>
+    <section id="admin-stats" class="grid grid-4"></section>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    (async function () {
+      const el = document.getElementById("admin-stats");
+      SportCoachUI.renderState(el, "loading", "Đang tải thống kê hệ thống...");
+      try {
+        const [users, sports, lessonPlans, trainingLogs] = await Promise.all([
+          SportCoachAPI.list("users"),
+          SportCoachAPI.list("sports"),
+          SportCoachAPI.list("lessonPlans"),
+          SportCoachAPI.list("trainingLogs"),
+        ]);
+        el.innerHTML = `
+          <article class="card"><h2 class="card-title">Người dùng</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${users.length}</p></article>
+          <article class="card"><h2 class="card-title">Môn thể thao</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${sports.length}</p></article>
+          <article class="card"><h2 class="card-title">Giáo án</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${lessonPlans.length}</p></article>
+          <article class="card"><h2 class="card-title">Nhật ký tập</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${trainingLogs.length}</p></article>
+        `;
+      } catch (err) {
+        SportCoachUI.renderState(el, "error", "Không thể tải số liệu quản trị.");
+      }
+    })();
+  </script>
+</body>
+</html>

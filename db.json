@@ -1,0 +1,357 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "Nguyễn Minh Anh",
+      "email": "minhanh.hs@sportcoach.edu.vn",
+      "role": "student",
+      "grade": "10A1",
+      "status": "active",
+      "createdAt": "2026-09-01T08:00:00Z"
+    },
+    {
+      "id": 2,
+      "name": "Trần Quốc Bảo",
+      "email": "quocbao.hs@sportcoach.edu.vn",
+      "role": "student",
+      "grade": "11A2",
+      "status": "active",
+      "createdAt": "2026-09-01T08:15:00Z"
+    },
+    {
+      "id": 3,
+      "name": "Lê Hoàng Nam",
+      "email": "hoangnam.hs@sportcoach.edu.vn",
+      "role": "student",
+      "grade": "12A1",
+      "status": "archived",
+      "createdAt": "2026-09-02T09:00:00Z"
+    },
+    {
+      "id": 4,
+      "name": "Thầy Phạm Văn Hùng",
+      "email": "hung.gv@sportcoach.edu.vn",
+      "role": "teacher",
+      "grade": "Khối 10-12",
+      "status": "active",
+      "createdAt": "2026-08-25T07:30:00Z"
+    },
+    {
+      "id": 5,
+      "name": "Cô Vũ Thu Trang",
+      "email": "trang.gv@sportcoach.edu.vn",
+      "role": "teacher",
+      "grade": "Khối 10-11",
+      "status": "active",
+      "createdAt": "2026-08-26T07:30:00Z"
+    },
+    {
+      "id": 6,
+      "name": "Quản trị viên Hệ thống",
+      "email": "admin@sportcoach.edu.vn",
+      "role": "admin",
+      "grade": "Toàn trường",
+      "status": "active",
+      "createdAt": "2026-08-20T07:00:00Z"
+    }
+  ],
+  "sports": [
+    {
+      "id": 1,
+      "code": "ATH",
+      "name": "Điền kinh",
+      "description": "Chạy cự ly ngắn 100m, chạy bền và bật xa tại chỗ.",
+      "periodsPerWeek": 2,
+      "equipment": "Sân chạy 400m, bàn đạp xuất phát, đồng hồ bấm giây",
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "code": "FTB",
+      "name": "Bóng đá",
+      "description": "Kỹ thuật chuyền bóng lòng bàn chân, dẫn bóng và dứt điểm.",
+      "periodsPerWeek": 2,
+      "equipment": "Sân cỏ nhân tạo, bóng số 5, cọc tiêu tập luyện",
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "code": "SWM",
+      "name": "Bơi lội",
+      "description": "Kỹ thuật bơi ếch, nhịp thở dưới nước và an toàn phòng chống đuối nước.",
+      "periodsPerWeek": 1,
+      "equipment": "Bể bơi 25m, phao tập, kính bơi",
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "code": "AER",
+      "name": "Thể dục nhịp điệu",
+      "description": "Bài tập phối hợp tay chân theo nhịp nhạc giúp tăng dẻo dai.",
+      "periodsPerWeek": 1,
+      "equipment": "Nhà đa năng, thảm tập, hệ thống loa",
+      "status": "disabled"
+    }
+  ],
+  "moves": [
+    {
+      "id": 1,
+      "sportId": 1,
+      "title": "Xuất phát thấp & chạy tăng tốc 30m",
+      "level": "Cơ bản",
+      "durationSec": 45,
+      "videoUrl": "../assets/videos/chay-xuat-phat.mp4",
+      "keyPoints": [
+        "Đặt bàn đạp đúng cự ly hai chân",
+        "Nâng hông vừa phải khi nghe hiệu lệnh Sẵn sàng",
+        "Đánh tay mạnh, giữ thân người nghiêng 45 độ trong 10m đầu"
+      ],
+      "commonErrors": "Ngẩng đầu quá sớm ngay khi rời bàn đạp khiến mất lực đẩy.",
+      "isPublic": true,
+      "status": "active"
+    },
+    {
+      "id": 2,
+      "sportId": 2,
+      "title": "Đá bóng bằng lòng bàn chân",
+      "level": "Cơ bản",
+      "durationSec": 38,
+      "videoUrl": "../assets/videos/da-long-ban-chan.mp4",
+      "keyPoints": [
+        "Chân trụ đặt ngang cạnh bóng cách 15cm",
+        "Khóa cổ chân, xoay mũi chân đá hướng ra ngoài",
+        "Tiếp xúc vào tâm bóng bằng phần lòng bàn chân"
+      ],
+      "commonErrors": "Không khóa cổ chân dẫn đến bóng đi lệch hướng.",
+      "isPublic": true,
+      "status": "active"
+    },
+    {
+      "id": 3,
+      "sportId": 3,
+      "title": "Kỹ thuật đạp chân bơi ếch",
+      "level": "Trung bình",
+      "durationSec": 52,
+      "videoUrl": "../assets/videos/dap-chan-boi-ech.mp4",
+      "keyPoints": [
+        "Co gối đưa gót chân sát mông",
+        "Bẻ bàn chân hướng ra ngoài và đạp vòng cung",
+        "Khép hai chân thẳng để lướt nước"
+      ],
+      "commonErrors": "Đạp chân quá sâu dưới mặt nước làm giảm lực đẩy tiến.",
+      "isPublic": false,
+      "status": "active"
+    },
+    {
+      "id": 4,
+      "sportId": 4,
+      "title": "Động tác khởi động khớp toàn thân 8 nhịp",
+      "level": "Cơ bản",
+      "durationSec": 60,
+      "videoUrl": "../assets/videos/khoi-dong-8-nhip.mp4",
+      "keyPoints": [
+        "Xoay đều khớp cổ, vai, hông, gối, cổ tay cổ chân",
+        "Giữ nhịp đếm 2x8 cho mỗi động tác",
+        "Hít thở đều theo nhịp chuyển động"
+      ],
+      "commonErrors": "Khởi động qua loa dễ gây căng cơ khi vào bài chính.",
+      "isPublic": true,
+      "status": "disabled"
+    }
+  ],
+  "lessonPlans": [
+    {
+      "id": 1,
+      "title": "Tuần 1 — Kỹ thuật xuất phát thấp & chạy 60m",
+      "grade": "10",
+      "week": 1,
+      "sportId": 1,
+      "teacherId": 4,
+      "moveIds": [1, 4],
+      "durationMinutes": 45,
+      "phases": {
+        "warmup": "10 phút: Chạy nhẹ 2 vòng sân + xoay khớp 8 nhịp",
+        "main": "28 phút: Tập tư thế Vào chỗ - Sẵn sàng - Chạy 30m x 4 lần",
+        "cooldown": "7 phút: Đi bộ thả lỏng, giãn cơ đùi và bắp chân"
+      },
+      "fieldZones": [
+        { "x": 15, "y": 50, "label": "Khu vực đặt bàn đạp xuất phát" },
+        { "x": 50, "y": 50, "label": "Đoạn tăng tốc 0–30m" },
+        { "x": 85, "y": 50, "label": "Vạch đích & vùng giảm tốc" }
+      ],
+      "status": "active",
+      "updatedAt": "2026-10-05T10:00:00Z"
+    },
+    {
+      "id": 2,
+      "title": "Tuần 2 — Chuyền bóng lòng bàn chân & di chuyển",
+      "grade": "11",
+      "week": 2,
+      "sportId": 2,
+      "teacherId": 5,
+      "moveIds": [2],
+      "durationMinutes": 45,
+      "phases": {
+        "warmup": "10 phút: Dẫn bóng nhẹ quanh cọc tiêu",
+        "main": "28 phút: Chia cặp chuyền 1 chạm cự ly 8m – 12m",
+        "cooldown": "7 phút: Căng cơ bắp chân và nhận xét cuối giờ"
+      },
+      "fieldZones": [
+        { "x": 25, "y": 35, "label": "Hàng A chuyền bóng" },
+        { "x": 75, "y": 35, "label": "Hàng B khống chế & trả bóng" },
+        { "x": 50, "y": 75, "label": "Vùng dẫn bóng qua cọc" }
+      ],
+      "status": "active",
+      "updatedAt": "2026-10-12T08:30:00Z"
+    },
+    {
+      "id": 3,
+      "title": "Tuần 3 — Lướt nước & phối hợp tay chân bơi ếch",
+      "grade": "12",
+      "week": 3,
+      "sportId": 3,
+      "teacherId": 4,
+      "moveIds": [3],
+      "durationMinutes": 45,
+      "phases": {
+        "warmup": "10 phút: Khởi động trên cạn chống chuột rút",
+        "main": "28 phút: Đạp chân với phao tay 4 x 25m",
+        "cooldown": "7 phút: Thả nổi thư giãn trên mặt nước"
+      },
+      "fieldZones": [
+        { "x": 20, "y": 50, "label": "Thành bể xuất phát" },
+        { "x": 55, "y": 50, "label": "Làn bơi 25m" },
+        { "x": 85, "y": 50, "label": "Điểm chạm thành xoay người" }
+      ],
+      "status": "archived",
+      "updatedAt": "2026-09-28T15:00:00Z"
+    }
+  ],
+  "trainingLogs": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "sportId": 1,
+      "date": "2026-11-16",
+      "week": 1,
+      "distanceMeters": 800,
+      "laps": 2,
+      "durationSeconds": 245,
+      "note": "Cảm giác nhịp thở tốt hơn ở vòng 2.",
+      "status": "completed"
+    },
+    {
+      "id": 2,
+      "studentId": 1,
+      "sportId": 1,
+      "date": "2026-11-23",
+      "week": 2,
+      "distanceMeters": 1000,
+      "laps": 2.5,
+      "durationSeconds": 290,
+      "note": "Tăng thêm nửa vòng, vẫn giữ tốc độ ổn định.",
+      "status": "completed"
+    },
+    {
+      "id": 3,
+      "studentId": 1,
+      "sportId": 1,
+      "date": "2026-11-30",
+      "week": 3,
+      "distanceMeters": 1200,
+      "laps": 3,
+      "durationSeconds": 330,
+      "note": "Chạy đều hơn, ít mỏi bắp chân.",
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "studentId": 1,
+      "sportId": 1,
+      "date": "2026-12-07",
+      "week": 4,
+      "distanceMeters": 1400,
+      "laps": 3.5,
+      "durationSeconds": 370,
+      "note": "Đạt mục tiêu nâng quãng đường tuần 4.",
+      "status": "completed"
+    },
+    {
+      "id": 5,
+      "studentId": 2,
+      "sportId": 2,
+      "date": "2026-12-08",
+      "week": 4,
+      "distanceMeters": 600,
+      "laps": 3,
+      "durationSeconds": 420,
+      "note": "Tập chuyền bóng và chạy đổi chỗ.",
+      "status": "completed"
+    }
+  ],
+  "skillScores": [
+    {
+      "id": 1,
+      "studentId": 1,
+      "lessonPlanId": 1,
+      "teacherId": 4,
+      "postureScore": 8.5,
+      "techniqueScore": 8.0,
+      "enduranceScore": 8.5,
+      "totalScore": 8.3,
+      "comment": "Tư thế xuất phát thấp chuẩn, cần đánh tay dứt khoát hơn ở 10m cuối.",
+      "status": "completed",
+      "gradedAt": "2026-12-05T14:20:00Z"
+    },
+    {
+      "id": 2,
+      "studentId": 2,
+      "lessonPlanId": 2,
+      "teacherId": 5,
+      "postureScore": null,
+      "techniqueScore": null,
+      "enduranceScore": null,
+      "totalScore": null,
+      "comment": "",
+      "status": "pending",
+      "gradedAt": null
+    }
+  ],
+  "tournaments": [
+    {
+      "id": 1,
+      "name": "Hội khỏe Phù Đổng cấp trường — Chạy 100m Nam/Nữ",
+      "sportId": 1,
+      "grade": "Khối 10",
+      "eventDate": "2026-12-20",
+      "status": "upcoming",
+      "rankings": [
+        { "rank": 1, "studentName": "Nguyễn Minh Anh", "className": "10A1", "result": "13.4s" },
+        { "rank": 2, "studentName": "Lê Gia Huy", "className": "10A3", "result": "13.8s" },
+        { "rank": 3, "studentName": "Phạm Ngọc Mai", "className": "10A2", "result": "14.1s" }
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Giải Bóng đá Giao hữu Khối 11",
+      "sportId": 2,
+      "grade": "Khối 11",
+      "eventDate": "2026-11-25",
+      "status": "completed",
+      "rankings": [
+        { "rank": 1, "studentName": "Đội 11A2", "className": "11A2", "result": "9 điểm" },
+        { "rank": 2, "studentName": "Đội 11A1", "className": "11A1", "result": "6 điểm" },
+        { "rank": 3, "studentName": "Đội 11A4", "className": "11A4", "result": "3 điểm" }
+      ]
+    }
+  ],
+  "feedbacks": [
+    {
+      "id": 1,
+      "senderName": "Phụ huynh học sinh 10A1",
+      "sportName": "Cầu lông",
+      "suggestion": "Mong hệ thống bổ sung thêm video kỹ thuật giao cầu thấp tay.",
+      "createdAt": "2026-12-01T09:00:00Z"
+    }
+  ]
+}

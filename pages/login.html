@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đăng nhập — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body data-role="visitor">
+  <header id="app-header" class="site-header"></header>
+  <main class="page-main container">
+    <section class="grid grid-2">
+      <article class="card">
+        <span class="badge badge-neutral">SV1 · Màn hình dùng chung</span>
+        <h1 class="page-title">Đăng nhập SportCoach</h1>
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="email">Email</label>
+            <input class="form-control" id="email" type="email" required placeholder="vd: minhanh.hs@sportcoach.edu.vn" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="role">Vai trò mô phỏng</label>
+            <select class="form-control" id="role">
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" type="submit">Đăng nhập</button>
+          <a class="btn" href="./forgot-password.html">Quên mật khẩu?</a>
+          <a class="btn" href="./register.html">Đăng ký</a>
+        </form>
+      </article>
+      <article class="card">
+        <h2 class="card-title">Chuyển nhanh tài khoản demo</h2>
+        <p class="page-subtitle">Dùng trong lúc kiểm thử và quay video OBS từng vai trò.</p>
+        <div class="grid" style="margin-top: 1rem;">
+          <button class="btn" type="button" data-quick-role="student" data-name="Nguyễn Minh Anh" data-target="./student-dashboard.html">Vào vai Học sinh (Nguyễn Minh Anh)</button>
+          <button class="btn" type="button" data-quick-role="teacher" data-name="Thầy Phạm Văn Hùng" data-target="./teacher-dashboard.html">Vào vai Giáo viên (Thầy Phạm Văn Hùng)</button>
+          <button class="btn" type="button" data-quick-role="admin" data-name="Quản trị viên" data-target="./admin-dashboard.html">Vào vai Quản trị viên</button>
+        </div>
+      </article>
+    </section>
+  </main>
+  <footer id="app-footer" class="site-footer"></footer>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script>
+    document.querySelectorAll("[data-quick-role]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        SportCoachUI.setSessionUser({ name: btn.dataset.name, role: btn.dataset.quickRole });
+        window.location.href = btn.dataset.target;
+      });
+    });
+    document.getElementById("login-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const role = document.getElementById("role").value;
+      if (!email) {
+        SportCoachUI.showToast("Vui lòng nhập email hợp lệ.");
+        return;
+      }
+      SportCoachUI.setSessionUser({ name: email.split("@")[0], role });
+      window.location.href = `./${role}-dashboard.html`;
+    });
+  </script>
+</body>
+</html>
