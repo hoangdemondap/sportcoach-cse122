@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI Kit — SportCoach</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <!-- Trang tra cứu thành phần CSS dùng chung (SV1). Mở trực tiếp bằng trình duyệt để xem. -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="../index.html"><span class="brand-badge">BTL-32</span><span>SportCoach</span></a>
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <a class="nav-link active" href="#mau">Màu &amp; chữ</a>
+        <a class="nav-link" href="#nut">Nút</a>
+        <a class="nav-link" href="#form">Form</a>
+        <a class="nav-link" href="#trang-thai">Trạng thái</a>
+        <a class="nav-link" href="#bang">Bảng</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container app-layout">
+      <nav class="sidebar" aria-label="Menu vai trò (ví dụ)">
+        <a class="sidebar-link active" href="#">Tổng quan</a>
+        <a class="sidebar-link" href="#">Giáo án</a>
+        <a class="sidebar-link" href="#">Nhật ký luyện tập</a>
+        <a class="sidebar-link" href="#">Tiến độ</a>
+        <a class="sidebar-link" href="#">Thông báo</a>
+      </nav>
+
+      <div class="app-content">
+        <div class="page-header">
+          <div>
+            <h1 class="page-title">UI Kit SportCoach</h1>
+            <p class="page-subtitle">Các class dùng chung trong <code>css/style.css</code> và <code>css/responsive.css</code>.</p>
+          </div>
+          <button class="btn btn-primary" type="button">Nút chính</button>
+        </div>
+
+        <section id="mau" class="card" aria-labelledby="h-mau">
+          <h2 class="card-title" id="h-mau">Màu &amp; chỉ số</h2>
+          <div class="grid grid-5">
+            <div class="card stat"><span class="stat-label">--primary</span><span class="stat-value" style="color: var(--primary-hover)">#16A34A</span></div>
+            <div class="card stat"><span class="stat-label">--accent</span><span class="stat-value" style="color: var(--accent-strong)">#F97316</span></div>
+            <div class="card stat"><span class="stat-label">--info</span><span class="stat-value" style="color: var(--info-strong)">#0EA5E9</span></div>
+            <div class="card stat"><span class="stat-label">Quãng chạy tuần</span><span class="stat-value">3.200 m</span></div>
+            <div class="card stat"><span class="stat-label">Hoàn thành giáo án</span><span class="stat-value">78%</span>
+              <div class="progress" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100" aria-label="Hoàn thành giáo án"><span style="width: 78%"></span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="nut" class="card" aria-labelledby="h-nut" style="margin-top: 1rem">
+          <h2 class="card-title" id="h-nut">Nút, chip, tab, badge</h2>
+          <div class="toolbar">
+            <button class="btn btn-primary" type="button">Lưu</button>
+            <button class="btn btn-accent" type="button">Bắt đầu</button>
+            <button class="btn" type="button">Hủy</button>
+            <button class="btn btn-danger" type="button">Xóa</button>
+            <button class="btn btn-primary is-loading" type="button">Đang lưu</button>
+            <button class="btn" type="button" disabled>Không khả dụng</button>
+            <button class="btn btn-sm" type="button">Nút nhỏ</button>
+          </div>
+          <div class="chip-group" style="margin-bottom: 1rem">
+            <button class="chip" type="button" aria-pressed="true">Tất cả</button>
+            <button class="chip" type="button" aria-pressed="false">Điền kinh</button>
+            <button class="chip" type="button" aria-pressed="false">Bóng đá</button>
+            <button class="chip" type="button" aria-pressed="false">Bơi lội</button>
+          </div>
+          <div class="tabs" role="tablist">
+            <button class="tab" role="tab" aria-selected="true" type="button">Người dùng</button>
+            <button class="tab" role="tab" aria-selected="false" type="button">Khối lớp</button>
+          </div>
+          <div class="toolbar">
+            <span class="badge badge-success">Hoạt động</span>
+            <span class="badge badge-warning">Chờ duyệt</span>
+            <span class="badge badge-danger">Bị từ chối</span>
+            <span class="badge badge-neutral">Lưu trữ</span>
+            <span class="badge badge-info">Sắp diễn ra</span>
+            <span class="badge badge-accent">Điền kinh</span>
+            <span class="avatar">MA</span>
+            <button class="toggle" role="switch" aria-checked="true" aria-label="Công khai cho khách" type="button"></button>
+            <button class="toggle" role="switch" aria-checked="false" aria-label="Vô hiệu hóa" type="button"></button>
+          </div>
+        </section>
+
+        <section id="form" class="card" aria-labelledby="h-form" style="margin-top: 1rem">
+          <h2 class="card-title" id="h-form">Form &amp; validation</h2>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="kit-email">Email</label>
+              <input class="form-control is-invalid" id="kit-email" value="minhanh@thpt" aria-describedby="kit-email-err">
+              <span class="form-error" id="kit-email-err">Email không hợp lệ</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="kit-dist">Quãng chạy (m)</label>
+              <input class="form-control" id="kit-dist" type="number" value="800" aria-describedby="kit-dist-hint">
+              <span class="form-hint" id="kit-dist-hint">Số dương, đơn vị mét</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="kit-class">Lớp</label>
+              <input class="form-control" id="kit-class" value="10A1" disabled>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="kit-note">Ghi chú</label>
+              <textarea class="form-control" id="kit-note">Vòng 2 hơi đuối, cần giữ nhịp thở.</textarea>
+            </div>
+          </div>
+          <div class="alert alert-warning">Lỗi thường gặp: đánh tay chéo qua thân làm xoay vai.</div>
+        </section>
+
+        <section id="trang-thai" class="card" aria-labelledby="h-tt" style="margin-top: 1rem">
+          <h2 class="card-title" id="h-tt">Trạng thái dữ liệu</h2>
+          <div class="grid grid-4">
+            <div class="state-box loading" role="status">Đang tải dữ liệu…</div>
+            <div class="state-box empty">Chưa có buổi tập nào</div>
+            <div class="state-box error" role="alert">Không tải được dữ liệu</div>
+            <div class="state-box success" role="status">Đã lưu thành công</div>
+          </div>
+          <div class="grid grid-3" style="margin-top: 1rem" aria-hidden="true">
+            <div class="skeleton" style="height: 80px"></div>
+            <div class="skeleton" style="height: 80px"></div>
+            <div class="skeleton" style="height: 80px"></div>
+          </div>
+        </section>
+
+        <section id="bang" class="card" aria-labelledby="h-bang" style="margin-top: 1rem">
+          <h2 class="card-title" id="h-bang">Bảng</h2>
+          <div class="toolbar">
+            <input class="form-control" type="search" placeholder="Tìm theo tên, email…" aria-label="Tìm người dùng">
+            <span class="toolbar-spacer"></span>
+            <button class="btn btn-primary" type="button">+ Thêm tài khoản</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th scope="col">Họ tên</th><th scope="col">Vai trò</th><th scope="col">Lớp</th><th scope="col">Trạng thái</th><th scope="col" class="text-right">Điểm TB</th></tr></thead>
+              <tbody>
+                <tr><td>Nguyễn Minh Anh</td><td>Học sinh</td><td>10A1</td><td><span class="badge badge-warning">Chờ duyệt</span></td><td class="text-right">8.2</td></tr>
+                <tr><td>Trần Văn Hùng</td><td>Giáo viên</td><td>—</td><td><span class="badge badge-success">Hoạt động</span></td><td class="text-right">—</td></tr>
+                <tr><td>Đinh Thị Nga</td><td>Giáo viên</td><td>—</td><td><span class="badge badge-neutral">Lưu trữ</span></td><td class="text-right">—</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer"><div class="container">SportCoach — UI Kit (SV1)</div></footer>
+</body>
+</html>
