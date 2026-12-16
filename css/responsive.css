@@ -1,6 +1,12 @@
-/* SportCoach — Responsive Rules (SV1) */
+/* SportCoach — Responsive Rules (SV1)
+   3 kích thước: Desktop (> 992px) · Tablet (<= 992px) · Mobile (<= 768px) */
 
+/* ---------- Tablet (<= 992px) ---------- */
 @media (max-width: 992px) {
+  .grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -8,9 +14,20 @@
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Sidebar thu hẹp lại để nhường chỗ cho nội dung */
+  .sidebar {
+    flex-basis: 200px;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
 }
 
+/* ---------- Mobile (<= 768px) ---------- */
 @media (max-width: 768px) {
+  .grid-5,
   .grid-4,
   .grid-3,
   .grid-2 {
@@ -22,11 +39,81 @@
     align-items: flex-start;
   }
 
+  /* Menu chính cuộn ngang thay vì xuống nhiều dòng */
   .main-nav {
     width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-link {
+    white-space: nowrap;
   }
 
   .page-title {
     font-size: 1.35rem;
+  }
+
+  .page-header > .btn,
+  .page-header > div:last-child {
+    width: 100%;
+  }
+
+  /* Sidebar chuyển thành thanh tab cuộn ngang phía trên nội dung */
+  .app-layout {
+    flex-direction: column;
+    align-items: stretch; /* để nội dung co đúng bề rộng màn hình */
+    gap: 1rem;
+  }
+
+  .sidebar {
+    position: static;
+    flex-basis: auto;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+  }
+
+  /* Thanh công cụ: ô tìm kiếm chiếm cả dòng, nút xuống dòng dưới */
+  .toolbar .form-control {
+    flex-basis: 100%;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  /* Bảng rộng: cuộn ngang trong khung .table-wrap */
+  .table-wrap table {
+    min-width: 640px;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  /* Chữ không nhỏ hơn 14px trên điện thoại */
+  .badge,
+  .chip,
+  .form-error,
+  .form-hint {
+    font-size: 0.875rem;
+  }
+
+  .toast-container {
+    left: 1rem;
   }
 }

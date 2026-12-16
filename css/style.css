@@ -220,6 +220,65 @@ a:hover {
   color: #fff;
 }
 
+.btn:hover {
+  text-decoration: none;
+}
+
+.btn-accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.btn-accent:hover {
+  background: var(--accent-strong);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.85rem;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* Trạng thái disabled dùng chung cho nút và ô nhập */
+.btn:disabled,
+.btn[aria-disabled="true"],
+.form-control:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.form-control:disabled {
+  background: var(--surface-alt);
+}
+
+/* Nút đang xử lý: thêm class .is-loading để hiện vòng xoay */
+.btn.is-loading {
+  position: relative;
+  color: transparent;
+  pointer-events: none;
+}
+
+.btn.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-color: #fff #fff transparent transparent;
+  animation: sc-spin 0.8s linear infinite;
+}
+
+.btn:not(.btn-primary):not(.btn-danger):not(.btn-accent).is-loading::after {
+  border-color: var(--text-muted) var(--text-muted) transparent transparent;
+}
+
 .badge {
   display: inline-block;
   padding: 0.18rem 0.55rem;
@@ -249,6 +308,16 @@ a:hover {
   border: 1px solid var(--border);
 }
 
+.badge-info {
+  background: var(--info-soft);
+  color: var(--info-strong);
+}
+
+.badge-accent {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
 /* Forms & Tables */
 .form-group {
   margin-bottom: 1rem;
@@ -263,12 +332,38 @@ a:hover {
 
 .form-control {
   width: 100%;
+  min-height: 44px;
   padding: 0.55rem 0.75rem;
-  border-radius: 8px;
-  border: 1px solid var(--border);
+  border-radius: 10px;
+  border: 1px solid #cbd5e1;
   background: var(--surface);
   color: var(--text);
   font: inherit;
+}
+
+textarea.form-control {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-soft);
+}
+
+/* Ô nhập sai: thêm class .is-invalid (hoặc aria-invalid="true") khi validation lỗi */
+.form-control.is-invalid,
+.form-control[aria-invalid="true"] {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px var(--danger-soft);
+}
+
+.form-hint {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.85rem;
+  color: var(--text-muted);
 }
 
 .form-error {
@@ -300,8 +395,14 @@ th {
   color: var(--text-muted);
 }
 
-/* State Views (Loading / Empty / Error) */
+/* State Views (Loading / Empty / Error / Success)
+   Dùng: <div class="state-box loading">…</div>, .empty, .error, .success.
+   SportCoachUI.renderState(el, "error", msg) đã tự thêm class .error. */
 .state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
   padding: 2rem 1rem;
   text-align: center;
   border: 1px dashed var(--border);
@@ -314,6 +415,363 @@ th {
   border-color: var(--danger);
   background: var(--danger-soft);
   color: var(--danger);
+}
+
+.state-box.success {
+  border: 1px solid #86efac;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Rỗng: biểu tượng tròn phía trên dòng chữ */
+.state-box.empty::before {
+  content: "";
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+/* Đang tải: vòng xoay phía trên dòng chữ */
+.state-box.loading::before {
+  content: "";
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 3px solid var(--border);
+  border-top-color: var(--primary);
+  animation: sc-spin 0.8s linear infinite;
+}
+
+/* Khung xương khi tải: <div class="skeleton" style="height:120px"></div> */
+.skeleton {
+  border-radius: var(--radius);
+  background: linear-gradient(90deg, var(--surface-alt) 25%, var(--border) 50%, var(--surface-alt) 75%);
+  background-size: 200% 100%;
+  animation: sc-shimmer 1.4s ease-in-out infinite;
+  min-height: 1rem;
+}
+
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sc-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Accessibility: viền focus rõ khi dùng bàn phím; tôn trọng "giảm chuyển động" */
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Bố cục có sidebar (trang Học sinh / Giáo viên / Quản trị)
+   <div class="app-layout"><nav class="sidebar">…<a class="sidebar-link active">…</a></nav><main class="app-content">…</main></div> */
+.app-layout {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.sidebar {
+  flex: 0 0 240px;
+  position: sticky;
+  top: 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 44px;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  text-decoration: none;
+}
+
+.sidebar-link.active {
+  font-weight: 700;
+}
+
+.app-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Thẻ chỉ số (KPI): <div class="card stat"><span class="stat-label">…</span><span class="stat-value">…</span></div> */
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.grid-5 {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* Chip lọc: <button class="chip active" aria-pressed="true">Tất cả</button> */
+.chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 0 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--primary);
+}
+
+.chip.active,
+.chip[aria-pressed="true"] {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* Tab: <div class="tabs" role="tablist"><button class="tab active" role="tab" aria-selected="true">…</button></div> */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1rem;
+}
+
+.tab {
+  min-height: 44px;
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab.active,
+.tab[aria-selected="true"] {
+  color: var(--primary-hover);
+  border-bottom-color: var(--primary);
+}
+
+/* Nút gạt bật/tắt: <button class="toggle" role="switch" aria-checked="true" aria-label="…"></button> */
+.toggle {
+  position: relative;
+  flex: none;
+  width: 46px;
+  height: 26px;
+  border: 0;
+  border-radius: 999px;
+  background: #cbd5e1;
+  cursor: pointer;
+}
+
+.toggle::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: left 0.15s ease;
+}
+
+.toggle[aria-checked="true"] {
+  background: var(--primary);
+}
+
+.toggle[aria-checked="true"]::after {
+  left: 23px;
+}
+
+/* Avatar chữ cái: <span class="avatar">MA</span> */
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--info-strong);
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.avatar-lg {
+  width: 96px;
+  height: 96px;
+  font-size: 2rem;
+}
+
+/* Thanh tiến độ: <div class="progress" role="progressbar" aria-valuenow="78" aria-valuemin="0" aria-valuemax="100"><span style="width:78%"></span></div> */
+.progress {
+  height: 10px;
+  border-radius: 999px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.progress > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--primary);
+}
+
+/* Hộp cảnh báo / thông tin trong nội dung */
+.alert {
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 0.92rem;
+}
+
+.alert-warning {
+  background: var(--warning-soft);
+  border-color: #facc15;
+  color: #713f12;
+}
+
+.alert-info {
+  background: var(--info-soft);
+  color: #0c4a6e;
+}
+
+.alert-success {
+  background: var(--success-soft);
+  color: #14532d;
+}
+
+.alert-danger {
+  background: var(--danger-soft);
+  color: #991b1b;
+}
+
+/* Hộp thoại xác nhận: <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true">…</div></div> */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.modal {
+  width: min(460px, 100%);
+  padding: 1.5rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.25);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}
+
+/* Hàng công cụ (tìm kiếm + lọc + nút) */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.toolbar .form-control {
+  flex: 1 1 240px;
+  width: auto;
+}
+
+.toolbar-spacer {
+  flex: 1;
+}
+
+/* Bảng: dòng hover và ô số canh phải */
+tbody tr:hover {
+  background: var(--surface-alt);
+}
+
+.text-right {
+  text-align: right;
+}
+
+.text-muted {
+  color: var(--text-muted);
 }
 
 /* Toast Notification */
