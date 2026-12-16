@@ -1,26 +1,36 @@
-/* SportCoach — Design Tokens & Shared Styles (SV1 + SV3) */
+/* SportCoach — Design Tokens & Shared Styles (SV1 + SV3)
+   Màu và font lấy theo Figma "SportCoach – Thiết kế giao diện (BTL-32 CSE122)" (Light UI),
+   link trong design/figma-link.txt. */
+@import url("https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap");
+
 :root {
-  --bg: #f4f7fb;
+  --bg: #f8fafc;
   --surface: #ffffff;
-  --surface-alt: #f8fafc;
+  --surface-alt: #f1f5f9;
   --text: #0f172a;
   --text-muted: #475569;
   --border: #e2e8f0;
-  --primary: #0f766e;
-  --primary-hover: #0d5e58;
-  --primary-soft: #ccfbf1;
-  --accent: #ea580c;
+  --primary: #16a34a;        /* xanh lá thể thao: nền nút, logo, thanh tiến độ */
+  --primary-hover: #15803d;  /* đậm hơn: hover nút, chữ link, mục menu đang chọn */
+  --primary-soft: #dcfce7;   /* nền nhạt: mục menu đang chọn, badge */
+  --accent: #f97316;         /* cam: nút "Bắt đầu", đường mục tiêu trên biểu đồ */
+  --accent-strong: #c2410c;
+  --accent-soft: #ffedd5;
+  --info: #0ea5e9;           /* xanh dương: biểu đồ, thông tin, nhận xét */
+  --info-strong: #0369a1;
+  --info-soft: #e0f2fe;
   --success: #15803d;
   --success-soft: #dcfce7;
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
-  --danger: #b91c1c;
+  --warning: #a16207;
+  --warning-soft: #fef9c3;
+  --danger: #dc2626;
   --danger-soft: #fee2e2;
   --radius: 12px;
-  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --shadow: 0 1px 3px rgba(15, 23, 42, 0.08), 0 4px 14px rgba(15, 23, 42, 0.05);
+  --font-sans: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
+/* Chế độ Tối (tùy chọn trong settings.html) — giữ cùng tông xanh lá */
 [data-theme="dark"] {
   --bg: #0b1120;
   --surface: #111827;
@@ -28,9 +38,9 @@
   --text: #f1f5f9;
   --text-muted: #94a3b8;
   --border: #334155;
-  --primary: #14b8a6;
-  --primary-hover: #0d9488;
-  --primary-soft: rgba(20, 184, 166, 0.16);
+  --primary: #22c55e;
+  --primary-hover: #4ade80;
+  --primary-soft: rgba(34, 197, 94, 0.16);
   --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
 }
 
@@ -52,7 +62,7 @@ body {
 }
 
 a {
-  color: var(--primary);
+  color: var(--primary-hover); /* bản đậm để chữ đủ tương phản 4.5:1 trên nền trắng */
   text-decoration: none;
 }
 
@@ -118,7 +128,7 @@ a:hover {
 .nav-link:hover,
 .nav-link.active {
   background: var(--primary-soft);
-  color: var(--primary);
+  color: var(--primary-hover);
   text-decoration: none;
 }
 
@@ -183,8 +193,9 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
+  min-height: 44px; /* vùng chạm tối thiểu theo thiết kế */
   padding: 0.55rem 1rem;
-  border-radius: 8px;
+  border-radius: 10px;
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
