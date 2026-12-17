@@ -15,7 +15,12 @@ Nội dung (Page 1):
 - Khung "SportCoach – Trang chủ": bản layer chỉnh sửa được của index.html.
 - Ảnh PNG của từng màn hình: design/mockups/
 
+- Mockup Mobile (375px), hàng dưới cùng trong Figma, 11 màn hình SV1 phụ trách:
+  index, login, register, forgot-password, 3 màn Khách, 4 màn Học sinh
+  (menu chuyển thành thanh điều hướng dưới cùng 5 mục, các cột xếp chồng 1 cột).
+  Ảnh PNG: design/mockups/mobile/
+- UI Component Kit & States (Loading / Empty / Error / Success / Disabled):
+  trang tra cứu docs/ui-kit.html (dùng chính css/style.css), ảnh design/mockups/00-ui-kit.png
+
 Chưa có (cần bổ sung):
 - Sitemap & User Flow: [chưa có]
-- Mockup Mobile / Responsive (375px): [chưa có]
-- UI Component Kit & States (Loading / Empty / Error / Disabled): [chưa có]
