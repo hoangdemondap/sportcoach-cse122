@@ -47,7 +47,9 @@
     padding-bottom: 0.25rem;
   }
 
-  .nav-link {
+  .nav-link,
+  .main-nav > * {
+    flex: none; /* không co lại, chữ không xuống dòng */
     white-space: nowrap;
   }
 
@@ -115,5 +117,32 @@
 
   .toast-container {
     left: 1rem;
+  }
+
+  /* Trang xác thực: ẩn khối minh họa, form chiếm cả màn hình */
+  .auth-layout,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-art {
+    min-height: 220px;
+  }
+
+  .otp input {
+    width: 42px;
+    height: 52px;
   }
 }
