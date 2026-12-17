@@ -774,6 +774,286 @@ tbody tr:hover {
   color: var(--text-muted);
 }
 
+/* Thuộc tính hidden luôn ẩn phần tử, kể cả khi class đã đặt display */
+[hidden] {
+  display: none !important;
+}
+
+/* ---------- Trang xác thực (login / register / forgot-password) ---------- */
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+.auth-hero {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem;
+  border-radius: var(--radius);
+  background: #14532d;
+  color: #fff;
+}
+
+.auth-hero h2 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+.auth-hero p {
+  margin: 0;
+  color: #bbf7d0;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 480px;
+  margin-inline: auto;
+  padding: 2rem;
+}
+
+.auth-card .page-title {
+  margin-bottom: 0.25rem;
+}
+
+.auth-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.check {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.check input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+/* Ô mật khẩu có nút Hiện/Ẩn bên phải */
+.password-field {
+  position: relative;
+}
+
+.password-field .form-control {
+  padding-right: 4.5rem;
+}
+
+.password-field .btn {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 0;
+  background: none;
+  color: var(--primary-hover);
+}
+
+/* Thanh độ mạnh mật khẩu: <div class="strength" data-score="0..4"><i></i><i></i><i></i><i></i></div> */
+.strength {
+  display: flex;
+  gap: 4px;
+  margin-top: 0.5rem;
+}
+
+.strength i {
+  flex: 1;
+  height: 6px;
+  border-radius: 9px;
+  background: var(--border);
+}
+
+.strength[data-score="1"] i:nth-child(-n + 1) { background: var(--danger); }
+.strength[data-score="2"] i:nth-child(-n + 2) { background: var(--accent); }
+.strength[data-score="3"] i:nth-child(-n + 3) { background: var(--primary); }
+.strength[data-score="4"] i { background: var(--primary-hover); }
+
+/* Chọn vai trò dạng 2 nút */
+.segmented {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.segmented input {
+  position: absolute;
+  opacity: 0;
+}
+
+.segmented label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.segmented input:checked + label {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+.segmented input:focus-visible + label {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+/* Thanh bước (quên mật khẩu) */
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.steps li + li::before {
+  content: "";
+  width: 24px;
+  height: 2px;
+  background: var(--border);
+}
+
+.steps b {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+}
+
+.steps .done b {
+  background: var(--primary);
+  color: #fff;
+}
+
+.steps .current b {
+  background: var(--accent);
+  color: #fff;
+}
+
+.steps .current {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* 6 ô mã OTP */
+.otp {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.otp input {
+  width: 48px;
+  height: 56px;
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-family: inherit;
+}
+
+.otp input:focus {
+  outline: none;
+  border: 2px solid var(--accent);
+}
+
+.otp.is-invalid input {
+  border-color: var(--danger);
+}
+
+/* ---------- Trang chủ ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  padding: 2rem 0 2.5rem;
+}
+
+.hero h1 {
+  margin: 0.75rem 0;
+  font-size: 3rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero-lead {
+  max-width: 520px;
+  margin: 0 0 1.5rem;
+  font-size: 1.1rem;
+  color: var(--text-muted);
+}
+
+.hero-art {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #c2410c;
+  min-height: 320px;
+}
+
+.hero-art svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.section-title {
+  margin: 2rem 0 1rem;
+  font-size: 1.5rem;
+}
+
+.sport-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: inherit;
+}
+
+.sport-card:hover {
+  text-decoration: none;
+  border-color: var(--primary);
+}
+
+.sport-card .swatch {
+  height: 96px;
+  border-radius: 10px;
+}
+
 /* Toast Notification */
 .toast-container {
   position: fixed;
