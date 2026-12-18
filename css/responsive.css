@@ -23,6 +23,16 @@
   .stat-value {
     font-size: 1.5rem;
   }
+
+  /* Trang Khách: cột phụ xuống dưới nội dung chính */
+  .visitor-layout,
+  .feedback-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    position: static;
+  }
 }
 
 /* ---------- Mobile (<= 768px) ---------- */
@@ -144,5 +154,17 @@
   .otp input {
     width: 42px;
     height: 52px;
+  }
+
+  .page-banner {
+    padding: 1.25rem;
+  }
+
+  .page-banner .page-title {
+    font-size: 1.5rem;
+  }
+
+  .player-controls .chip-group {
+    width: 100%;
   }
 }
