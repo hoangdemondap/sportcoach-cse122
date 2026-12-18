@@ -3,50 +3,51 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Giới thiệu bộ môn — SportCoach</title>
+  <title>Các môn thể thao — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body data-role="visitor">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
-    <section class="page-header">
-      <div>
-        <span class="badge badge-neutral">SV1 · Khách · CRUD: R</span>
-        <h1 class="page-title">Giới thiệu môn Giáo dục thể chất</h1>
-        <p class="page-subtitle">Danh sách các môn thể thao phổ thông đang giảng dạy trên hệ thống SportCoach.</p>
-      </div>
+    <section class="page-banner" aria-labelledby="page-title">
+      <span class="badge badge-success">Giáo dục thể chất</span>
+      <h1 class="page-title" id="page-title">Khám phá các môn thể thao</h1>
+      <p>Xem giới thiệu, thiết bị và video mẫu của từng môn trước khi đăng nhập để học đầy đủ.</p>
     </section>
-    <section id="sports-grid" class="grid grid-2" aria-live="polite"></section>
+
+    <!-- Thanh tìm kiếm + lọc theo trạng thái -->
+    <div class="toolbar" role="search">
+      <label class="sr-only" for="sport-search">Tìm môn thể thao</label>
+      <input class="form-control" id="sport-search" type="search" placeholder="Tìm môn thể thao, thiết bị…" />
+      <div class="chip-group" role="group" aria-label="Lọc theo trạng thái">
+        <button class="chip" type="button" data-status="all" aria-pressed="true">Tất cả</button>
+        <button class="chip" type="button" data-status="active" aria-pressed="false">Đang giảng dạy</button>
+        <button class="chip" type="button" data-status="disabled" aria-pressed="false">Tạm ngưng</button>
+      </div>
+    </div>
+    <p class="text-muted" id="result-count" aria-live="polite"></p>
+
+    <div class="visitor-layout">
+      <!-- Lưới thẻ môn: JS vẽ từ bảng `sports` -->
+      <section id="sport-list" class="grid grid-2" aria-label="Danh sách môn thể thao" aria-busy="true">
+        <div class="skeleton" style="height: 220px"></div>
+        <div class="skeleton" style="height: 220px"></div>
+        <div class="skeleton" style="height: 220px"></div>
+        <div class="skeleton" style="height: 220px"></div>
+      </section>
+
+      <!-- Bảng chi tiết môn đang chọn -->
+      <aside class="card detail-panel" id="sport-detail" aria-live="polite">
+        <p class="text-muted">Chọn một môn để xem chi tiết.</p>
+      </aside>
+    </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    (async function () {
-      const container = document.getElementById("sports-grid");
-      SportCoachUI.renderState(container, "loading", "Đang tải danh sách môn thể thao...");
-      try {
-        const sports = await SportCoachAPI.list("sports");
-        if (!sports.length) {
-          SportCoachUI.renderState(container, "empty", "Chưa có môn thể thao nào.");
-          return;
-        }
-        container.innerHTML = sports
-          .map(
-            (s) => `
-          <article class="card">
-            <span class="badge ${s.status === "active" ? "badge-success" : "badge-neutral"}">${s.status}</span>
-            <h2 class="card-title">${s.name} (${s.code})</h2>
-            <p>${s.description}</p>
-            <p><strong>Số tiết/tuần:</strong> ${s.periodsPerWeek} · <strong>Thiết bị:</strong> ${s.equipment}</p>
-          </article>`
-          )
-          .join("");
-      } catch (err) {
-        SportCoachUI.renderState(container, "error", "Không thể tải dữ liệu môn thể thao.");
-      }
-    })();
-  </script>
+  <script src="../js/modules/visitor-sport-overview.js"></script>
 </body>
 </html>

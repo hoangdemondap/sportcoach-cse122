@@ -3,26 +3,106 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Góp ý bài tập — SportCoach</title>
+  <title>Góp ý môn thể thao — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body data-role="visitor">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
-    <section class="page-header">
+    <div class="page-header">
       <div>
-        <span class="badge badge-neutral">SV1 · Khách · CRUD: C/R</span>
-        <h1 class="page-title">Góp ý môn thể thao & bài tập</h1>
-        <p class="page-subtitle">Gửi đề xuất bổ sung bài tập mới (có validation và lưu vào `feedbacks`).</p>
+        <h1 class="page-title">Góp ý môn thể thao</h1>
+        <p class="page-subtitle">Bạn muốn trường dạy thêm môn nào, hoặc cải thiện bài tập nào? Hãy cho chúng tôi biết.</p>
       </div>
-    </section>
-    <article class="card">
-      <p>TODO SV1: Xây dựng form tạo góp ý + bảng danh sách góp ý đã gửi từ `SportCoachAPI.list("feedbacks")`.</p>
-    </article>
+    </div>
+
+    <div class="feedback-layout">
+      <!-- Form gửi góp ý (C) -->
+      <section class="card" aria-labelledby="form-title">
+        <h2 class="card-title" id="form-title">Gửi góp ý</h2>
+        <div id="form-status" aria-live="polite"></div>
+
+        <form id="feedback-form" novalidate>
+          <div class="grid grid-2">
+            <div class="form-group">
+              <label class="form-label" for="fb-name">Họ tên <span class="text-muted">(không bắt buộc)</span></label>
+              <input class="form-control" id="fb-name" autocomplete="name" placeholder="Để trống nếu muốn ẩn danh" aria-describedby="fb-name-error" />
+              <span class="form-error" id="fb-name-error" hidden></span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fb-email">Email <span class="text-muted">(không bắt buộc)</span></label>
+              <input class="form-control" id="fb-email" type="email" autocomplete="email" placeholder="Để nhận phản hồi" aria-describedby="fb-email-error" />
+              <span class="form-error" id="fb-email-error" hidden></span>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fb-sport">Môn thể thao</label>
+            <!-- JS thêm các môn từ bảng `sports` vào trước "Môn khác" -->
+            <select class="form-control" id="fb-sport" aria-describedby="fb-sport-error">
+              <option value="">-- Chọn môn --</option>
+              <option value="__other">Môn khác (tự nhập)</option>
+            </select>
+            <span class="form-error" id="fb-sport-error" hidden></span>
+          </div>
+
+          <div class="form-group" id="other-group" hidden>
+            <label class="form-label" for="fb-other">Tên môn khác</label>
+            <input class="form-control" id="fb-other" placeholder="vd: Cầu lông, Bóng rổ, Võ thuật…" aria-describedby="fb-other-error" />
+            <span class="form-error" id="fb-other-error" hidden></span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="fb-content">Nội dung góp ý</label>
+            <textarea class="form-control" id="fb-content" rows="5" maxlength="500"
+                      placeholder="Mô tả đề xuất của bạn (ít nhất 20 ký tự)" aria-describedby="fb-content-count fb-content-error"></textarea>
+            <div class="row-between" style="margin: 0.25rem 0 0">
+              <span class="form-hint" style="margin: 0">Tối thiểu 20 ký tự</span>
+              <span class="form-hint" style="margin: 0" id="fb-content-count" aria-live="polite">0/500</span>
+            </div>
+            <span class="form-error" id="fb-content-error" hidden></span>
+          </div>
+
+          <fieldset class="form-group" style="border: 0; padding: 0; margin: 0 0 1rem">
+            <legend class="form-label">Mức độ ưu tiên</legend>
+            <div class="segmented segmented-3">
+              <input type="radio" name="fb-priority" id="prio-low" value="low" />
+              <label for="prio-low">Thấp</label>
+              <input type="radio" name="fb-priority" id="prio-medium" value="medium" checked />
+              <label for="prio-medium">Trung bình</label>
+              <input type="radio" name="fb-priority" id="prio-high" value="high" />
+              <label for="prio-high">Cao</label>
+            </div>
+          </fieldset>
+
+          <button class="btn btn-primary btn-block" id="fb-submit" type="submit">Gửi góp ý</button>
+        </form>
+      </section>
+
+      <!-- Danh sách góp ý đã gửi (R) -->
+      <section class="card" aria-labelledby="list-title">
+        <div class="row-between">
+          <h2 class="card-title" id="list-title" style="margin: 0">Góp ý đã gửi</h2>
+          <div class="chip-group" role="group" aria-label="Sắp xếp">
+            <button class="chip" type="button" data-sort="votes" aria-pressed="true">Nhiều +1</button>
+            <button class="chip" type="button" data-sort="newest" aria-pressed="false">Mới nhất</button>
+          </div>
+        </div>
+        <div id="feedback-list" aria-live="polite" aria-busy="true">
+          <div class="skeleton" style="height: 64px; margin-top: 0.75rem"></div>
+          <div class="skeleton" style="height: 64px; margin-top: 0.75rem"></div>
+          <div class="skeleton" style="height: 64px; margin-top: 0.75rem"></div>
+        </div>
+      </section>
+    </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/visitor-sport-feedback.js"></script>
 </body>
 </html>
