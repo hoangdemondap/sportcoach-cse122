@@ -1395,4 +1395,101 @@ tbody tr:hover {
   flex-wrap: wrap;
   gap: 1rem;
 }
+/* ---------- SV3 · Cài đặt (pages/settings.html) ---------- */
+.settings-panel {
+  max-width: 880px;
+}
+
+.theme-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.theme-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.theme-card input {
+  position: absolute;
+  opacity: 0;
+}
+
+.theme-card:has(input:checked) {
+  border-color: var(--primary);
+}
+
+.theme-card:has(input:focus-visible) {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}
+
+.theme-name {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+}
+
+.theme-card:has(input:checked) .theme-name::after {
+  content: "Đang chọn";
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary-hover);
+  font-size: 0.78rem;
+}
+
+/* Ảnh xem trước thu nhỏ: i = sidebar, b = thanh tiêu đề, em = nội dung */
+.theme-preview {
+  display: grid;
+  grid-template-columns: 30% 1fr;
+  grid-template-rows: 18px 1fr;
+  gap: 8px;
+  height: 120px;
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.theme-preview i { grid-row: 1 / 3; border-radius: 6px; }
+.theme-preview b { width: 60%; border-radius: 4px; }
+.theme-preview em { border-radius: 6px; }
+
+.theme-preview-light { background: #f8fafc; border: 1px solid #e2e8f0; }
+.theme-preview-light i, .theme-preview-light em { background: #ffffff; }
+.theme-preview-light b { background: #16a34a; }
+
+.theme-preview-dark { background: #0b1120; }
+.theme-preview-dark i, .theme-preview-dark em { background: #1e293b; }
+.theme-preview-dark b { background: #22c55e; }
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.settings-range {
+  width: 100%;
+  accent-color: var(--primary);
+}
+
+@media (max-width: 768px) {
+  .theme-options {
+    grid-template-columns: 1fr;
+  }
+}
+
+
 
