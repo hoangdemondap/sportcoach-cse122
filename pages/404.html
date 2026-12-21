@@ -3,21 +3,44 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>404 Không tìm thấy trang — SportCoach</title>
+  <title>404 — Không tìm thấy trang · SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body>
   <header id="app-header" class="site-header"></header>
-  <main class="page-main container">
-    <div class="state-box">
-      <h1>404 — Không tìm thấy trang</h1>
-      <p>Liên kết bạn yêu cầu không tồn tại hoặc đã được di chuyển.</p>
-      <a class="btn btn-primary" href="../index.html">Quay về trang chủ</a>
+
+  <main class="page-main container error-page">
+    <svg class="error-art" viewBox="0 0 560 280" role="img" aria-label="Quả bóng lăn ra ngoài đường biên sân">
+      <rect x="20" y="40" width="400" height="220" rx="8" fill="#16A34A" />
+      <g fill="none" stroke="#fff" stroke-width="3">
+        <rect x="40" y="60" width="360" height="180" />
+        <path d="M220 60v180" />
+        <circle cx="220" cy="150" r="36" />
+        <rect x="40" y="110" width="40" height="80" />
+        <rect x="360" y="110" width="40" height="80" />
+      </g>
+      <path d="M300 150 Q400 120 470 210" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="8 8" />
+      <g transform="translate(490 222)">
+        <circle r="30" fill="#fff" stroke="#0F172A" stroke-width="3" />
+        <path d="M0 -12 L11 -4 L7 10 L-7 10 L-11 -4Z" fill="#0F172A" />
+      </g>
+      <text x="120" y="30" font-family="sans-serif" font-size="22" font-weight="800" fill="#C2410C">Ra ngoài biên!</text>
+    </svg>
+
+    <p class="error-code" style="color: var(--primary)">404</p>
+    <h1 class="page-title">Không tìm thấy trang</h1>
+    <p class="page-subtitle">Trang bạn tìm có thể đã bị xóa hoặc đường dẫn không đúng. Hãy quay lại sân chính nhé.</p>
+    <div class="toolbar error-actions">
+      <a class="btn btn-primary" href="../index.html">Về trang chủ</a>
+      <button class="btn" type="button" id="go-back">Quay lại trang trước</button>
     </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/error-pages.js"></script>
 </body>
 </html>
+

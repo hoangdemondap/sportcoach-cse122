@@ -3,21 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>403 Không có quyền truy cập — SportCoach</title>
+  <title>403 — Không có quyền truy cập · SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body>
   <header id="app-header" class="site-header"></header>
-  <main class="page-main container">
-    <div class="state-box error">
-      <h1>403 — Không có quyền truy cập</h1>
-      <p>Vai trò hiện tại không được phép mở màn hình này. Vui lòng đăng nhập đúng vai trò.</p>
-      <a class="btn btn-primary" href="./login.html">Chuyển vai trò / Đăng nhập</a>
+
+  <main class="page-main container error-page">
+    <svg class="error-art error-art-small" viewBox="0 0 200 200" role="img" aria-label="Biển báo cấm vào">
+      <circle cx="100" cy="100" r="90" fill="#DC2626" />
+      <circle cx="100" cy="100" r="74" fill="none" stroke="#fff" stroke-width="4" opacity=".4" />
+      <rect x="42" y="86" width="116" height="28" rx="6" fill="#fff" />
+    </svg>
+
+    <p class="error-code" style="color: var(--danger)">403</p>
+    <h1 class="page-title">Bạn không có quyền truy cập trang này</h1>
+    <!-- JS điền tên vai trò hiện tại và đổi nút cho phù hợp -->
+    <p class="page-subtitle" id="forbidden-message">Trang này dành cho vai trò khác. Nếu bạn nghĩ đây là nhầm lẫn, hãy liên hệ quản trị viên.</p>
+    <div class="toolbar error-actions">
+      <a class="btn btn-primary" id="go-dashboard" href="./login.html">Về bảng điều khiển</a>
+      <a class="btn" href="./login.html" id="switch-account">Đăng nhập tài khoản khác</a>
     </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/error-pages.js"></script>
 </body>
 </html>
