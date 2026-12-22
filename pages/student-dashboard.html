@@ -9,34 +9,75 @@
 </head>
 <body data-role="student">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-success">SV1 · Học sinh · CRUD: R</span>
-        <h1 class="page-title">Bảng điều khiển Học sinh</h1>
-        <p class="page-subtitle">Theo dõi giáo án tuần, lịch luyện tập, điểm kỹ thuật và thông báo mới.</p>
+        <h1 class="page-title" id="greeting">Chào bạn!</h1>
+        <p class="page-subtitle" id="greeting-sub">&nbsp;</p>
       </div>
+      <span class="streak-pill" id="streak" hidden></span>
     </section>
-    <section class="grid grid-3">
-      <article class="card">
-        <h2 class="card-title">Giáo án tuần này</h2>
-        <p>Ôn động tác qua video từng bước & sơ đồ sân SVG.</p>
-        <a class="btn btn-primary" href="./student-lesson-view.html">Mở giáo án</a>
+
+    <!-- JS điền 4 ô số liệu, hoặc trạng thái lỗi -->
+    <section class="grid grid-4" id="stats" aria-label="Số liệu nhanh">
+      <div class="skeleton stat-skeleton"></div>
+      <div class="skeleton stat-skeleton"></div>
+      <div class="skeleton stat-skeleton"></div>
+      <div class="skeleton stat-skeleton"></div>
+    </section>
+
+    <div class="dash-row">
+      <article class="card" aria-labelledby="chart-title">
+        <div class="row-between">
+          <h2 class="card-title" id="chart-title">Tiến độ 4 tuần</h2>
+          <a class="text-link" href="./student-progress.html">Xem chi tiết</a>
+        </div>
+        <p class="text-muted chart-caption">Quãng chạy mỗi tuần (m)</p>
+        <div class="chart-wrap" id="chart-area">
+          <canvas id="dash-chart" role="img" aria-label="Biểu đồ quãng chạy 4 tuần gần nhất"></canvas>
+        </div>
       </article>
-      <article class="card">
-        <h2 class="card-title">Nhật ký luyện tập</h2>
-        <p>Bấm giờ tập và ghi lại quãng chạy, số vòng, thời gian.</p>
-        <a class="btn btn-primary" href="./student-training-log.html">Ghi nhật ký</a>
+
+      <article class="card" aria-labelledby="cal-title">
+        <div class="row-between">
+          <h2 class="card-title" id="cal-title">Lịch tập 7 ngày</h2>
+          <div class="cal-nav">
+            <button class="btn btn-sm" type="button" id="cal-prev" aria-label="Tuần trước">‹</button>
+            <button class="btn btn-sm" type="button" id="cal-next" aria-label="Tuần sau">›</button>
+          </div>
+        </div>
+        <p class="text-muted chart-caption" id="cal-range">&nbsp;</p>
+        <div class="week-cal" id="week-cal"></div>
+        <p class="cal-legend">
+          <span><i class="dot dot-log"></i>Đã tập</span>
+          <span><i class="dot dot-event"></i>Thi đấu</span>
+        </p>
+        <ul class="cal-events" id="cal-events"></ul>
       </article>
-      <article class="card">
-        <h2 class="card-title">Tiến độ thể lực</h2>
-        <p>Xem đồ thị Canvas theo tuần từ nhật ký luyện tập.</p>
-        <a class="btn btn-primary" href="./student-progress.html">Xem biểu đồ</a>
+    </div>
+
+    <section class="grid grid-3 dash-bottom">
+      <article class="card lesson-card" id="lesson-card" aria-labelledby="lesson-card-title">
+        <div class="skeleton" style="height: 180px"></div>
+      </article>
+      <article class="card" id="score-card" aria-labelledby="score-card-title">
+        <div class="skeleton" style="height: 180px"></div>
+      </article>
+      <article class="card" aria-labelledby="news-title">
+        <div class="row-between">
+          <h2 class="card-title" id="news-title">Cập nhật gần đây</h2>
+          <a class="text-link" href="./notifications.html">Xem tất cả</a>
+        </div>
+        <ul class="news-list" id="news-list"></ul>
       </article>
     </section>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/student-common.js"></script>
+  <script src="../js/modules/student-dashboard.js"></script>
 </body>
 </html>

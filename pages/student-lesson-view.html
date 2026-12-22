@@ -9,31 +9,36 @@
 </head>
 <body data-role="student">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
+    <nav class="breadcrumb" aria-label="Đường dẫn">
+      <a href="./student-dashboard.html">Tổng quan</a> › <span>Giáo án</span> › <span id="crumb-plan">…</span>
+    </nav>
+
     <section class="page-header">
       <div>
-        <span class="badge badge-success">SV1 · Học sinh · Mục 11 (Cách 1, 2, 5)</span>
-        <h1 class="page-title">Học giáo án & Ôn video động tác</h1>
-        <p class="page-subtitle">Gồm: Video điều khiển từng bước (0.5x/1x/1.5x), Sơ đồ sân SVG có tooltip, và Flashcard/Quiz nhanh.</p>
+        <h1 class="page-title" id="plan-title">Học giáo án</h1>
+        <div class="clip-meta" id="plan-meta"></div>
+      </div>
+      <div class="form-group plan-picker">
+        <label class="form-label" for="plan-select">Chọn giáo án</label>
+        <select class="form-control" id="plan-select" disabled></select>
       </div>
     </section>
-    <section class="grid grid-2">
-      <article class="card">
-        <h2 class="card-title">Cách 1 — Video động tác step-by-step</h2>
-        <p>TODO SV1: Nhúng trình phát video + nút Dừng / Lùi 5s / Tốc độ 0.5x, 1x, 1.5x + danh sách mốc kỹ thuật từ `moves`.</p>
-      </article>
-      <article class="card">
-        <h2 class="card-title">Cách 2 — Sơ đồ sân tập SVG tương tác</h2>
-        <p>TODO SV1: Render `fieldZones` từ `lessonPlans` lên thẻ `&lt;svg&gt;`, hiển thị tooltip chú thích khi hover/click.</p>
-      </article>
-    </section>
-    <article class="card" style="margin-top: 1rem;">
-      <h2 class="card-title">Cách 5 — Thẻ Flashcard & Trắc nghiệm nhanh động tác</h2>
-      <p>TODO SV1: Tạo thẻ lật kiểm tra lỗi thường gặp (`commonErrors`) và câu hỏi trắc nghiệm nhanh 3–5 câu.</p>
-    </article>
+
+    <!-- JS điền toàn bộ nội dung bài học, hoặc trạng thái tải/rỗng/lỗi -->
+    <div id="lesson-root" aria-live="polite">
+      <div class="lesson-layout">
+        <div class="skeleton" style="height: 300px"></div>
+        <div class="skeleton" style="aspect-ratio: 16 / 9"></div>
+      </div>
+    </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/student-common.js"></script>
+  <script src="../js/modules/student-lesson-view.js"></script>
 </body>
 </html>
