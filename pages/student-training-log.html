@@ -9,27 +9,146 @@
 </head>
 <body data-role="student">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-success">SV1 · Học sinh · CRUD: C/R/U · Mục 11 (Cách 4)</span>
-        <h1 class="page-title">Nhật ký luyện tập & Đồng hồ bấm giờ</h1>
-        <p class="page-subtitle">Ghi quãng chạy (m), số vòng, thời gian (giây) với validation và lời khuyên nhanh sau buổi tập.</p>
+        <h1 class="page-title">Nhật ký luyện tập</h1>
+        <p class="page-subtitle">Bấm giờ khi tập, đưa kết quả vào nhật ký và nhận lời khuyên ngay sau buổi tập.</p>
       </div>
     </section>
-    <section class="grid grid-2">
-      <article class="card">
-        <h2 class="card-title">Cách 4 — Đồng hồ tập (Stopwatch / Timer)</h2>
-        <p>TODO SV1: Nút Bắt đầu / Tạm dừng / Đặt lại / Đưa thời gian vào form nhật ký.</p>
+
+    <div class="log-layout">
+      <!-- Cách 4: Đồng hồ tập -->
+      <article class="timer-card" aria-labelledby="timer-title">
+        <h2 class="sr-only" id="timer-title">Cách 4 — Đồng hồ tập</h2>
+        <div class="timer-tabs" role="tablist" aria-label="Chế độ đồng hồ">
+          <button class="timer-tab" type="button" role="tab" id="tab-stopwatch" aria-selected="true" data-mode="stopwatch">Bấm giờ</button>
+          <button class="timer-tab" type="button" role="tab" id="tab-timer" aria-selected="false" data-mode="timer">Hẹn giờ</button>
+        </div>
+
+        <div class="timer-presets" id="timer-presets" hidden>
+          <span>Thời gian:</span>
+          <button class="chip" type="button" data-minutes="1">1 phút</button>
+          <button class="chip" type="button" data-minutes="3" aria-pressed="true">3 phút</button>
+          <button class="chip" type="button" data-minutes="5">5 phút</button>
+          <button class="chip" type="button" data-minutes="10">10 phút</button>
+        </div>
+
+        <div class="timer-ring">
+          <svg viewBox="0 0 200 200" aria-hidden="true">
+            <circle cx="100" cy="100" r="88" class="ring-bg" />
+            <circle cx="100" cy="100" r="88" class="ring-fg" id="ring-fg" />
+          </svg>
+          <div class="timer-readout">
+            <span class="timer-display" id="timer-display">00:00<small>.00</small></span>
+            <span class="timer-sub" id="timer-sub">Sẵn sàng</span>
+          </div>
+        </div>
+
+        <div class="timer-actions">
+          <button class="btn btn-primary" type="button" id="timer-start">▶ Bắt đầu</button>
+          <button class="btn btn-accent" type="button" id="timer-lap" disabled>⚑ Ghi vòng</button>
+          <button class="btn btn-dark" type="button" id="timer-reset">↺ Đặt lại</button>
+          <button class="btn btn-info" type="button" id="timer-use" disabled>Đưa vào nhật ký</button>
+        </div>
+        <p class="sr-only" id="timer-status" aria-live="polite"></p>
+        <ol class="lap-list" id="lap-list" aria-label="Thời gian từng vòng"></ol>
       </article>
-      <article class="card">
-        <h2 class="card-title">Form ghi & cập nhật nhật ký (`trainingLogs`)</h2>
-        <p>TODO SV1: Form tạo/sửa nhật ký gọi `SportCoachAPI.create` / `update`, kiểm tra số dương và hiển thị phản hồi nhanh.</p>
-      </article>
-    </section>
+
+      <!-- Form tạo / sửa nhật ký -->
+      <div class="log-side">
+        <article class="card" aria-labelledby="form-title">
+          <div class="row-between">
+            <h2 class="card-title" id="form-title">Ghi buổi tập</h2>
+            <span class="badge badge-warning" id="edit-badge" hidden>Đang sửa</span>
+          </div>
+          <form id="log-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="log-date">Ngày tập</label>
+                <input class="form-control" type="date" id="log-date" required />
+                <span class="form-error" id="log-date-error" hidden></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-sport">Môn</label>
+                <select class="form-control" id="log-sport" required></select>
+                <span class="form-error" id="log-sport-error" hidden></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="log-type">Loại bài</label>
+                <select class="form-control" id="log-type">
+                  <option>Chạy bền</option>
+                  <option>Chạy nước rút</option>
+                  <option>Tập kỹ thuật</option>
+                  <option>Thể lực chung</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-distance">Quãng đường (m)</label>
+                <input class="form-control" type="number" id="log-distance" min="1" max="42195" step="1" inputmode="numeric" placeholder="VD: 800" />
+                <span class="form-error" id="log-distance-error" hidden></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="log-laps">Số vòng</label>
+                <input class="form-control" type="number" id="log-laps" min="0" max="200" step="0.5" inputmode="decimal" placeholder="VD: 2" />
+                <span class="form-error" id="log-laps-error" hidden></span>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="log-duration">Thời gian (phút:giây)</label>
+                <input class="form-control" type="text" id="log-duration" placeholder="VD: 04:32" inputmode="numeric" aria-describedby="log-duration-hint" />
+                <span class="form-hint" id="log-duration-hint">Dùng nút "Đưa vào nhật ký" để điền tự động.</span>
+                <span class="form-error" id="log-duration-error" hidden></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <div class="row-between">
+                <label class="form-label" for="log-effort">Mức gắng sức</label>
+                <output for="log-effort" id="effort-out"><b>6</b>/10</output>
+              </div>
+              <input class="effort-range" type="range" id="log-effort" min="1" max="10" value="6" />
+              <div class="row-between text-muted range-ends"><span>1 · Nhẹ</span><span>10 · Tối đa</span></div>
+            </div>
+            <div class="form-group">
+              <div class="row-between">
+                <label class="form-label" for="log-note">Ghi chú</label>
+                <span class="text-muted" id="note-count">0/200</span>
+              </div>
+              <textarea class="form-control" id="log-note" maxlength="200" rows="2" placeholder="VD: Vòng 2 hơi đuối, cần giữ nhịp thở đều."></textarea>
+              <span class="form-error" id="log-note-error" hidden></span>
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit" id="save-btn">Lưu buổi tập</button>
+              <button class="btn" type="button" id="draft-btn">Lưu nháp</button>
+              <button class="btn" type="button" id="cancel-edit" hidden>Huỷ sửa</button>
+            </div>
+          </form>
+        </article>
+
+        <div class="quick-feedback" id="quick-feedback" aria-live="polite" hidden></div>
+      </div>
+    </div>
+
+    <article class="card lesson-section" aria-labelledby="history-title">
+      <div class="row-between">
+        <h2 class="card-title" id="history-title">Lịch sử buổi tập</h2>
+        <div class="chip-group" id="sport-filter" role="group" aria-label="Lọc theo môn"></div>
+      </div>
+      <div id="history-area">
+        <div class="skeleton" style="height: 220px"></div>
+      </div>
+    </article>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/student-common.js"></script>
+  <script src="../js/modules/student-training-log.js"></script>
 </body>
 </html>

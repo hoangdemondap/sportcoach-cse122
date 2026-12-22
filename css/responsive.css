@@ -168,3 +168,65 @@
     width: 100%;
   }
 }
+
+/* ---------- SV1 · 4 màn Học sinh ---------- */
+@media (max-width: 992px) {
+  .dash-row,
+  .progress-row,
+  .log-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .toc {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .lesson-info,
+  .practice-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-picker {
+    width: 100%;
+  }
+
+  .player-step {
+    font-size: 0.8rem;
+  }
+
+  .player-controls .btn {
+    flex: 1 1 auto;
+  }
+
+  .player-controls .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-end {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .toolbar-end .form-control {
+    width: 100%;
+  }
+
+  .field-label {
+    font-size: 30px;
+  }
+
+  .score-big {
+    font-size: 2.2rem;
+  }
+
+  .lesson-finish .btn {
+    width: 100%;
+  }
+}
