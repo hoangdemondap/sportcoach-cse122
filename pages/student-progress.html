@@ -9,68 +9,94 @@
 </head>
 <body data-role="student">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-success">SV1 · Học sinh · CRUD: R · Mục 11 (Cách 3)</span>
-        <h1 class="page-title">Biểu đồ tiến độ thể lực (Canvas)</h1>
-        <p class="page-subtitle">Trực quan hóa quãng chạy theo tuần từ dữ liệu `trainingLogs` trong `db.json`.</p>
+        <h1 class="page-title">Tiến độ thể lực</h1>
+        <p class="page-subtitle">Biểu đồ vẽ từ nhật ký luyện tập của bạn. Rê chuột hoặc dùng phím ← → trên biểu đồ để xem từng tuần.</p>
       </div>
     </section>
-    <article class="card">
-      <h2 class="card-title">Quãng đường chạy theo tuần (m)</h2>
-      <div id="progress-state"></div>
-      <canvas id="progress-canvas" width="900" height="320" style="width: 100%; max-width: 900px; display: block;"></canvas>
+
+    <div class="card progress-toolbar" role="group" aria-label="Bộ lọc biểu đồ">
+      <div class="toolbar-group">
+        <span class="toolbar-label" id="metric-label">Chỉ số</span>
+        <div class="chip-group" id="metric-chips" role="group" aria-labelledby="metric-label">
+          <button class="chip" type="button" data-metric="distance" aria-pressed="true">Quãng đường</button>
+          <button class="chip" type="button" data-metric="laps" aria-pressed="false">Số vòng</button>
+          <button class="chip" type="button" data-metric="duration" aria-pressed="false">Thời gian</button>
+          <button class="chip" type="button" data-metric="sessions" aria-pressed="false">Số buổi</button>
+        </div>
+      </div>
+      <div class="toolbar-group">
+        <span class="toolbar-label" id="range-label">Khoảng</span>
+        <div class="chip-group" id="range-chips" role="group" aria-labelledby="range-label">
+          <button class="chip" type="button" data-range="4" aria-pressed="false">4 tuần</button>
+          <button class="chip" type="button" data-range="8" aria-pressed="true">8 tuần</button>
+          <button class="chip" type="button" data-range="all" aria-pressed="false">Cả học kỳ</button>
+        </div>
+      </div>
+      <div class="toolbar-group toolbar-end">
+        <label class="sr-only" for="sport-select">Môn</label>
+        <select class="form-control" id="sport-select"><option value="all">Tất cả môn</option></select>
+      </div>
+    </div>
+
+    <article class="card" aria-labelledby="main-chart-title">
+      <div class="row-between">
+        <h2 class="card-title" id="main-chart-title">Quãng đường theo tuần (m)</h2>
+        <div class="chart-legend">
+          <span><i class="legend-line"></i>Của bạn</span>
+          <span><i class="legend-dash"></i>Mục tiêu</span>
+          <label class="goal-input">Mục tiêu/tuần
+            <input class="form-control" type="number" id="goal-input" min="1" step="1" />
+          </label>
+        </div>
+      </div>
+      <div id="chart-state"></div>
+      <div class="chart-wrap" id="main-chart-wrap" tabindex="0" aria-describedby="chart-help">
+        <canvas id="main-chart" role="img" aria-label="Biểu đồ tiến độ theo tuần"></canvas>
+        <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+      </div>
+      <p class="sr-only" id="chart-help">Dùng phím mũi tên trái phải để chuyển giữa các tuần.</p>
+      <div class="grid grid-4 chart-summary" id="chart-summary"></div>
+      <details class="data-table">
+        <summary>Xem số liệu dạng bảng</summary>
+        <div class="table-wrap" id="data-table"></div>
+      </details>
+    </article>
+
+    <div class="progress-row">
+      <article class="card" aria-labelledby="compare-title">
+        <div class="row-between">
+          <h2 class="card-title" id="compare-title">So sánh với các bạn cùng trường</h2>
+          <div class="chart-legend">
+            <span><i class="legend-box"></i>Bạn</span>
+            <span><i class="legend-box is-grey"></i>Trung bình</span>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="compare-chart" role="img" aria-label="Biểu đồ cột so sánh với trung bình"></canvas>
+        </div>
+        <p class="text-muted" id="compare-note"></p>
+      </article>
+
+      <article class="insight-card" id="insight" aria-live="polite">
+        <span class="insight-label">Nhận xét</span>
+        <p class="insight-title">Đang phân tích dữ liệu…</p>
+      </article>
+    </div>
+
+    <article class="card lesson-section" aria-labelledby="badge-title">
+      <h2 class="card-title" id="badge-title">Huy hiệu thành tích</h2>
+      <div class="badge-grid" id="badge-grid"></div>
     </article>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    (async function () {
-      const stateEl = document.getElementById("progress-state");
-      const canvas = document.getElementById("progress-canvas");
-      const ctx = canvas.getContext("2d");
-      SportCoachUI.renderState(stateEl, "loading", "Đang tải dữ liệu biểu đồ...");
-      try {
-        const logs = (await SportCoachAPI.list("trainingLogs")).filter((l) => l.studentId === 1);
-        if (!logs.length) {
-          canvas.style.display = "none";
-          SportCoachUI.renderState(stateEl, "empty", "Chưa có nhật ký luyện tập nào.");
-          return;
-        }
-        stateEl.innerHTML = "";
-        const maxDist = Math.max(...logs.map((l) => l.distanceMeters), 1000);
-        const pad = 45;
-        const w = canvas.width - pad * 2;
-        const h = canvas.height - pad * 2;
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        ctx.strokeStyle = "#94a3b8";
-        ctx.beginPath();
-        ctx.moveTo(pad, pad);
-        ctx.lineTo(pad, pad + h);
-        ctx.lineTo(pad + w, pad + h);
-        ctx.stroke();
-
-        const barW = Math.min(60, w / logs.length / 1.8);
-        logs.forEach((log, i) => {
-          const x = pad + (w / logs.length) * (i + 0.5) - barW / 2;
-          const barH = (log.distanceMeters / maxDist) * (h - 20);
-          const y = pad + h - barH;
-          ctx.fillStyle = "#0f766e";
-          ctx.fillRect(x, y, barW, barH);
-          ctx.fillStyle = "#0f172a";
-          ctx.font = "13px sans-serif";
-          ctx.textAlign = "center";
-          ctx.fillText(`${log.distanceMeters}m`, x + barW / 2, y - 6);
-          ctx.fillText(`Tuần ${log.week}`, x + barW / 2, pad + h + 18);
-        });
-      } catch (err) {
-        canvas.style.display = "none";
-        SportCoachUI.renderState(stateEl, "error", "Lỗi khi vẽ biểu đồ tiến độ.");
-      }
-    })();
-  </script>
+  <script src="../js/modules/student-common.js"></script>
+  <script src="../js/modules/student-progress.js"></script>
 </body>
 </html>
