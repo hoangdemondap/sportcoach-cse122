@@ -9,20 +9,45 @@
 </head>
 <body data-role="admin">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-danger">SV3 · Quản trị viên · CRUD: R/U (Vô hiệu hóa)</span>
-        <h1 class="page-title">Cấu hình môn thể thao, tiết học & sân bãi</h1>
-        <p class="page-subtitle">Cập nhật số tiết/tuần, thiết bị sân bãi và bật/tắt trạng thái môn học (`sports`).</p>
+        <h1 class="page-title">Môn thể thao & Cấu hình</h1>
+        <p class="page-subtitle">Cập nhật số tiết/tuần, thiết bị sân bãi và bật/tắt từng môn. Bấm "Lưu thay đổi" để áp dụng.</p>
       </div>
     </section>
-    <article class="card">
-      <p>TODO SV3: Danh sách cấu hình `sports`, form chỉnh `periodsPerWeek`, `equipment` và nút bật/tắt `active` / `disabled`.</p>
-    </article>
+
+    <div class="tabs" role="tablist" aria-label="Nhóm cấu hình">
+      <button class="tab" type="button" role="tab" data-tab="sports" aria-selected="true">Môn thể thao</button>
+      <button class="tab" type="button" role="tab" data-tab="periods" aria-selected="false">Tiết học</button>
+      <button class="tab" type="button" role="tab" data-tab="equipment" aria-selected="false">Thiết bị sân bãi</button>
+    </div>
+
+    <div id="config-root" aria-live="polite">
+      <div class="config-layout">
+        <div class="skeleton" style="height: 360px"></div>
+        <div class="skeleton" style="height: 360px"></div>
+      </div>
+    </div>
+
+    <!-- Thanh "có thay đổi chưa lưu" -->
+    <div class="unsaved-bar" id="unsaved-bar" role="region" aria-label="Thay đổi chưa lưu" hidden>
+      <span class="unsaved-icon" aria-hidden="true">!</span>
+      <div class="unsaved-text">
+        <b>Bạn có thay đổi chưa lưu</b>
+        <span id="unsaved-summary"></span>
+      </div>
+      <button class="btn btn-sm unsaved-undo" type="button" id="undo-all">Hoàn tác</button>
+      <button class="btn btn-primary btn-sm" type="button" id="save-all">Lưu thay đổi</button>
+    </div>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/admin-common.js"></script>
+  <script src="../js/modules/admin-sport-config.js"></script>
 </body>
 </html>
