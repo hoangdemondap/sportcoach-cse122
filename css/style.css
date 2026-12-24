@@ -2822,3 +2822,512 @@ tbody tr:hover {
     transition: none;
   }
 }
+
+/* =====================================================================
+   SV3 · 3 màn Quản trị viên (admin-dashboard, admin-user-management, admin-sport-config)
+   ===================================================================== */
+
+/* ---------- Tổng quan ---------- */
+.admin-stat-skeleton {
+  height: 112px;
+}
+
+.admin-stat-sub {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+
+.admin-stat-sub a {
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.stat-warn {
+  border-color: #fed7aa;
+  background: var(--accent-soft);
+}
+
+.stat-warn .stat-value {
+  color: var(--accent-strong);
+}
+
+.admin-caption {
+  margin: 0 0 0.5rem;
+  font-size: 0.85rem;
+}
+
+.admin-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.admin-section {
+  margin-top: 1.25rem;
+}
+
+.donut-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.donut {
+  width: 170px;
+  height: 170px;
+  flex: none;
+}
+
+.donut-total {
+  fill: var(--text);
+  font: 800 7px var(--font-sans);
+}
+
+.donut-label {
+  fill: var(--text-muted);
+  font: 3px var(--font-sans);
+}
+
+.donut-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.donut-legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  margin-right: 0.45rem;
+  border-radius: 3px;
+  vertical-align: middle;
+}
+
+.donut-legend .badge {
+  margin: 0 0 0 0.3rem;
+}
+
+.todo-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-item {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.todo-item:last-child {
+  border-bottom: 0;
+}
+
+.todo-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.todo-text p {
+  margin: 0 0 0.15rem;
+}
+
+.todo-text .text-muted {
+  font-size: 0.82rem;
+}
+
+.todo-item .badge {
+  margin: 0;
+}
+
+.todo-actions {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.todo-icon {
+  background: #94a3b8;
+}
+
+.todo-feedback {
+  background: var(--accent);
+}
+
+/* ---------- Quản lý người dùng ---------- */
+.filter-select {
+  flex: 0 1 190px !important;
+}
+
+.bulk-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  background: var(--info-soft);
+  font-weight: 600;
+}
+
+.table-card {
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Giữ chữ ẩn (.sr-only) trong khung cuộn của bảng, không làm trang rộng ra trên điện thoại */
+.user-table-wrap {
+  position: relative;
+}
+
+.user-table {
+  min-width: 760px;
+}
+
+.user-table th,
+.user-table td {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.user-table tr.is-selected {
+  background: var(--info-soft);
+}
+
+.user-table input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.user-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-name {
+  display: flex;
+  flex-direction: column;
+}
+
+.user-name small {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+}
+
+.user-cell .avatar {
+  width: 34px;
+  height: 34px;
+  font-size: 0.78rem;
+}
+
+.user-cell .badge,
+.user-table td .badge {
+  margin: 0;
+}
+
+.row-actions {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+  gap: 0.35rem;
+}
+
+.pager-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  font-size: 0.88rem;
+}
+
+.pager-row:empty {
+  display: none;
+}
+
+.pager {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.pager .btn {
+  min-width: 36px;
+}
+
+.modal-wide {
+  width: min(560px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow-y: auto;
+}
+
+.form-2col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1rem;
+}
+
+.class-card .card-title {
+  margin: 0;
+}
+
+.class-numbers {
+  margin: 0.5rem 0;
+  font-size: 0.9rem;
+}
+
+.class-members {
+  margin: 0 0 0.9rem;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+}
+
+.class-members .badge {
+  margin: 0;
+}
+
+/* ---------- Cấu hình môn ---------- */
+.config-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.sport-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow: hidden;
+}
+
+.sport-row {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sport-row:last-child {
+  border-bottom: 0;
+}
+
+.sport-row.is-selected {
+  background: var(--primary-soft);
+}
+
+.sport-row.is-changed {
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+
+.sport-row.is-off .sport-name b,
+.sport-row.is-off .sport-periods {
+  color: var(--text-muted);
+}
+
+.sport-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+.sport-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.sport-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.sport-info .badge {
+  margin: 0;
+}
+
+.sport-info .text-muted {
+  font-size: 0.85rem;
+}
+
+.sport-usage {
+  font-size: 0.78rem;
+  color: var(--info-strong);
+}
+
+.sport-periods {
+  font-size: 0.88rem;
+  white-space: nowrap;
+}
+
+.sport-editor {
+  position: sticky;
+  top: 90px;
+}
+
+.editor-note {
+  margin: 0 0 1rem;
+  font-size: 0.82rem;
+}
+
+.editor-status {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  margin-bottom: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 10px;
+  background: var(--surface-alt);
+  font-size: 0.88rem;
+}
+
+.period-bar {
+  display: inline-block;
+  width: 120px;
+  height: 8px;
+  vertical-align: middle;
+}
+
+.equipment-card .card-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+}
+
+.equipment-card .sport-icon {
+  width: 34px;
+  height: 34px;
+  font-size: 0.78rem;
+}
+
+.equipment-card.is-off {
+  opacity: 0.7;
+}
+
+.equipment-list {
+  margin: 0.75rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.unsaved-bar {
+  position: sticky;
+  bottom: 1rem;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem;
+  margin-top: 1.25rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: var(--radius);
+  background: #0f172a;
+  color: #fff;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.35);
+}
+
+.unsaved-icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 2px solid #fbbf24;
+  border-radius: 50%;
+  color: #fbbf24;
+  font-weight: 800;
+}
+
+.unsaved-text {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 200px;
+}
+
+.unsaved-text span {
+  color: #cbd5e1;
+  font-size: 0.85rem;
+}
+
+.unsaved-undo {
+  background: transparent;
+  border-color: #475569;
+  color: #fff;
+}
+
+/* ---------- Responsive cho 3 màn Quản trị ---------- */
+@media (max-width: 992px) {
+  .admin-row,
+  .config-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sport-editor {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .filter-select {
+    flex: 1 1 140px !important;
+  }
+
+  .todo-item {
+    flex-wrap: wrap;
+  }
+
+  .todo-text {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .todo-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .sport-row {
+    flex-wrap: wrap;
+  }
+
+  .sport-info {
+    flex-basis: calc(100% - 60px);
+  }
+
+  .sport-periods {
+    margin-left: 56px;
+    margin-right: auto;
+  }
+
+  .form-2col {
+    grid-template-columns: 1fr;
+  }
+
+  .donut {
+    margin: 0 auto;
+  }
+}
+
