@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soạn giáo án theo tuần — SportCoach</title>
+  <title>Soạn giáo án — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
@@ -12,17 +12,21 @@
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: C/R/U/D (Lưu trữ/Hủy) · Mục 11 (Cách 2)</span>
-        <h1 class="page-title">Soạn & Quản lý giáo án theo tuần</h1>
-        <p class="page-subtitle">Tạo/sửa/lưu trữ giáo án (`lessonPlans`), gắn video động tác và điểm chú thích trên sơ đồ sân SVG.</p>
+        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: C/R/U/D</span>
+        <h1 class="page-title">Soạn giáo án theo tuần</h1>
+        <p class="page-subtitle">Gắn video động tác, chia thời gian ba giai đoạn và chỉnh sơ đồ sân tập tương tác.</p>
       </div>
     </section>
-    <article class="card">
-      <p>TODO SV2: Hiển thị danh sách giáo án lọc theo khối (10/11/12), form thêm/sửa giáo án kèm chọn `moveIds` và tương tác click thêm điểm `fieldZones` trên sơ đồ sân SVG.</p>
-    </article>
+    <div class="sv2-split">
+      <aside class="card" id="lp-side" aria-live="polite"></aside>
+      <section id="lp-detail"><article class="card"><div class="state-box empty">Chọn một giáo án trong danh sách hoặc tạo giáo án mới.</div></article></section>
+    </div>
   </main>
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/teacher-common.js"></script>
+  <script src="../js/modules/teacher-lesson-plan.js"></script>
 </body>
 </html>

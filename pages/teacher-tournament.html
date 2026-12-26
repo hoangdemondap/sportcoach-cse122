@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tổ chức giải thi đấu — SportCoach</title>
+  <title>Giải thi đấu — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
@@ -13,16 +13,20 @@
     <section class="page-header">
       <div>
         <span class="badge badge-warning">SV2 · Giáo viên · CRUD: C/R/U</span>
-        <h1 class="page-title">Tổ chức thi đấu & Bảng xếp hạng lớp</h1>
-        <p class="page-subtitle">Tạo giải đấu cấp lớp/khối và cập nhật bảng thành tích xếp hạng (`tournaments`).</p>
+        <h1 class="page-title">Tổ chức thi đấu</h1>
+        <p class="page-subtitle">Tạo giải đấu của khối lớp và nhập kết quả để xếp hạng.</p>
       </div>
     </section>
-    <article class="card">
-      <p>TODO SV2: Hiển thị danh sách giải đấu, bảng xếp hạng huy chương và form tạo/cập nhật kết quả thi đấu.</p>
-    </article>
+    <div class="sv2-split">
+      <aside class="card" id="tn-side" aria-live="polite"></aside>
+      <section id="tn-detail"><article class="card"><div class="state-box empty">Chọn một giải đấu hoặc tạo giải mới.</div></article></section>
+    </div>
   </main>
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/teacher-common.js"></script>
+  <script src="../js/modules/teacher-tournament.js"></script>
 </body>
 </html>
