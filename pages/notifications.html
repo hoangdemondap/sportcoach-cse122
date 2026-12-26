@@ -10,14 +10,27 @@
 <body>
   <header id="app-header" class="site-header"></header>
   <main class="page-main container">
-    <article class="card">
-      <span class="badge badge-warning">SV2 · Màn hình dùng chung</span>
-      <h1 class="page-title">Trung tâm thông báo</h1>
-      <p class="page-subtitle">Lịch tập, điểm kỹ thuật mới chấm, giải thi đấu sắp diễn ra (đủ trạng thái rỗng/đã đọc).</p>
-    </article>
+    <section class="page-header">
+      <div>
+        <span class="badge badge-warning">SV2 · Màn hình dùng chung · CRUD: R/U</span>
+        <h1 class="page-title">Thông báo</h1>
+        <p class="page-subtitle">Lịch học, điểm chấm và tin giải đấu dành cho tài khoản của bạn.</p>
+      </div>
+    </section>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Lọc thông báo">
+        <button class="tab" role="tab" type="button" data-filter="all" aria-selected="true">Tất cả</button>
+        <button class="tab" role="tab" type="button" data-filter="unread" aria-selected="false" tabindex="-1">Chưa đọc</button>
+      </div>
+      <button class="btn btn-sm" type="button" id="nt-all">Đánh dấu tất cả đã đọc</button>
+    </div>
+    <article class="card" id="nt-list" aria-live="polite"></article>
   </main>
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/teacher-common.js"></script>
+  <script src="../js/modules/notifications.js"></script>
 </body>
 </html>
