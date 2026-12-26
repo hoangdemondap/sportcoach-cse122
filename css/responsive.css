@@ -1,6 +1,12 @@
-/* SportCoach — Responsive Rules (SV1) */
+/* SportCoach — Responsive Rules (SV1)
+   3 kích thước: Desktop (> 992px) · Tablet (<= 992px) · Mobile (<= 768px) */
 
+/* ---------- Tablet (<= 992px) ---------- */
 @media (max-width: 992px) {
+  .grid-5 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -8,9 +14,30 @@
   .grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* Sidebar thu hẹp lại để nhường chỗ cho nội dung */
+  .sidebar {
+    flex-basis: 200px;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  /* Trang Khách: cột phụ xuống dưới nội dung chính */
+  .visitor-layout,
+  .feedback-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    position: static;
+  }
 }
 
+/* ---------- Mobile (<= 768px) ---------- */
 @media (max-width: 768px) {
+  .grid-5,
   .grid-4,
   .grid-3,
   .grid-2 {
@@ -22,11 +49,184 @@
     align-items: flex-start;
   }
 
+  /* Menu chính cuộn ngang thay vì xuống nhiều dòng */
   .main-nav {
     width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.25rem;
+  }
+
+  .nav-link,
+  .main-nav > * {
+    flex: none; /* không co lại, chữ không xuống dòng */
+    white-space: nowrap;
   }
 
   .page-title {
     font-size: 1.35rem;
+  }
+
+  .page-header > .btn,
+  .page-header > div:last-child {
+    width: 100%;
+  }
+
+  /* Sidebar chuyển thành thanh tab cuộn ngang phía trên nội dung */
+  .app-layout {
+    flex-direction: column;
+    align-items: stretch; /* để nội dung co đúng bề rộng màn hình */
+    gap: 1rem;
+  }
+
+  .sidebar {
+    position: static;
+    flex-basis: auto;
+    width: 100%;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-link {
+    white-space: nowrap;
+  }
+
+  /* Thanh công cụ: ô tìm kiếm chiếm cả dòng, nút xuống dòng dưới */
+  .toolbar .form-control {
+    flex-basis: 100%;
+  }
+
+  .toolbar-spacer {
+    display: none;
+  }
+
+  /* Bảng rộng: cuộn ngang trong khung .table-wrap */
+  .table-wrap table {
+    min-width: 640px;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+
+  .modal-actions .btn {
+    width: 100%;
+  }
+
+  /* Chữ không nhỏ hơn 14px trên điện thoại */
+  .badge,
+  .chip,
+  .form-error,
+  .form-hint {
+    font-size: 0.875rem;
+  }
+
+  .toast-container {
+    left: 1rem;
+  }
+
+  /* Trang xác thực: ẩn khối minh họa, form chiếm cả màn hình */
+  .auth-layout,
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-hero {
+    display: none;
+  }
+
+  .auth-card {
+    padding: 1.25rem;
+  }
+
+  .hero h1 {
+    font-size: 2.1rem;
+  }
+
+  .hero-art {
+    min-height: 220px;
+  }
+
+  .otp input {
+    width: 42px;
+    height: 52px;
+  }
+
+  .page-banner {
+    padding: 1.25rem;
+  }
+
+  .page-banner .page-title {
+    font-size: 1.5rem;
+  }
+
+  .player-controls .chip-group {
+    width: 100%;
+  }
+}
+
+/* ---------- SV1 · 4 màn Học sinh ---------- */
+@media (max-width: 992px) {
+  .dash-row,
+  .progress-row,
+  .log-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .toc {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .lesson-info,
+  .practice-grid,
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .plan-picker {
+    width: 100%;
+  }
+
+  .player-step {
+    font-size: 0.8rem;
+  }
+
+  .player-controls .btn {
+    flex: 1 1 auto;
+  }
+
+  .player-controls .toolbar-spacer {
+    display: none;
+  }
+
+  .toolbar-end {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .toolbar-end .form-control {
+    width: 100%;
+  }
+
+  .field-label {
+    font-size: 30px;
+  }
+
+  .score-big {
+    font-size: 2.2rem;
+  }
+
+  .lesson-finish .btn {
+    width: 100%;
   }
 }

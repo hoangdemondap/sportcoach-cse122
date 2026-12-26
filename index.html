@@ -11,66 +11,95 @@
   <header id="app-header" class="site-header"></header>
 
   <main class="page-main container">
-    <section class="page-header">
+    <!-- Hero giới thiệu -->
+    <section class="hero" aria-labelledby="hero-title">
       <div>
-        <h1 class="page-title">SportCoach — BTL-32 (CSE122)</h1>
-        <p class="page-subtitle">Hệ thống hỗ trợ giảng dạy và học tập môn Giáo dục thể chất (Frontend · Mock API).</p>
+        <span class="badge badge-success">Giáo dục thể chất THPT</span>
+        <h1 id="hero-title">Rèn luyện đúng –<br /><span>Tiến bộ mỗi ngày</span></h1>
+        <p class="hero-lead">Học động tác qua video từng bước, xem sơ đồ sân tập và theo dõi tiến độ thể lực của bạn trong suốt học kỳ.</p>
+        <div class="toolbar">
+          <a class="btn btn-accent" href="./pages/register.html">Bắt đầu</a>
+          <a class="btn" href="./pages/login.html">Đăng nhập</a>
+        </div>
       </div>
-      <a class="btn btn-primary" href="./pages/login.html">Đăng nhập / Chọn vai trò nhanh</a>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 600 360" preserveAspectRatio="xMidYMid slice">
+          <rect width="600" height="360" fill="#C2410C" />
+          <g stroke="#fff" stroke-width="3" opacity=".85"><path d="M-40 360 L320 0" /><path d="M60 360 L420 0" /><path d="M160 360 L520 0" /><path d="M260 360 L620 0" /></g>
+          <g fill="#fff" font-size="36" font-weight="800" opacity=".9" font-family="sans-serif"><text x="30" y="345">1</text><text x="130" y="345">2</text><text x="230" y="345">3</text><text x="330" y="345">4</text></g>
+          <g transform="translate(330 80)" stroke="#0F172A" stroke-width="14" stroke-linecap="round" fill="none">
+            <circle cx="40" cy="0" r="18" fill="#0F172A" stroke="none" />
+            <path d="M34 26 L14 96" /><path d="M30 40 L66 64 L92 50" /><path d="M30 40 L-4 58 L-20 34" />
+            <path d="M14 96 L54 128 L46 176" /><path d="M14 96 L-14 140 L-54 140" />
+          </g>
+        </svg>
+      </div>
     </section>
 
-    <section class="grid grid-2" aria-label="Điều hướng nhanh theo vai trò">
-      <article class="card">
-        <span class="badge badge-neutral">SV1 phụ trách</span>
-        <h2 class="card-title">Vai trò Khách (3 màn hình)</h2>
-        <p>Xem giới thiệu các môn thể thao, xem thử video động tác công khai và gửi góp ý bài tập.</p>
-        <ul>
-          <li><a href="./pages/visitor-sport-overview.html">visitor-sport-overview.html</a></li>
-          <li><a href="./pages/visitor-clip-preview.html">visitor-clip-preview.html</a></li>
-          <li><a href="./pages/visitor-sport-feedback.html">visitor-sport-feedback.html</a></li>
-        </ul>
-      </article>
+    <!-- Danh sách môn thể thao: JS lấy từ bảng `sports` -->
+    <section aria-labelledby="sports-title">
+      <h2 class="section-title" id="sports-title">Các môn thể thao</h2>
+      <div id="sport-list" class="grid grid-4" aria-live="polite">
+        <div class="skeleton" style="height: 180px"></div>
+        <div class="skeleton" style="height: 180px"></div>
+        <div class="skeleton" style="height: 180px"></div>
+        <div class="skeleton" style="height: 180px"></div>
+      </div>
+    </section>
 
-      <article class="card">
-        <span class="badge badge-success">SV1 phụ trách</span>
-        <h2 class="card-title">Vai trò Học sinh (4 màn hình)</h2>
-        <p>Học giáo án, xem video động tác từng bước + sơ đồ sân SVG, bấm giờ ghi nhật ký, xem đồ thị Canvas.</p>
-        <ul>
-          <li><a href="./pages/student-dashboard.html">student-dashboard.html</a></li>
-          <li><a href="./pages/student-lesson-view.html">student-lesson-view.html</a></li>
-          <li><a href="./pages/student-training-log.html">student-training-log.html</a></li>
-          <li><a href="./pages/student-progress.html">student-progress.html</a></li>
-        </ul>
-      </article>
+    <!-- 3 tính năng truyền đạt kiến thức trực quan (Mục 11) -->
+    <section aria-labelledby="features-title">
+      <h2 class="section-title" id="features-title">Học thể dục theo cách mới</h2>
+      <div class="grid grid-3">
+        <article class="card">
+          <span class="badge badge-info">Video từng bước</span>
+          <h3 class="card-title" style="margin-top: 0.5rem">Xem động tác chậm, lặp đoạn</h3>
+          <p class="text-muted">Tốc độ 0.5x–1.5x, nhảy tới từng mốc kỹ thuật: tư thế, đạp sau, đánh tay, về đích.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-success">Sơ đồ sân SVG</span>
+          <h3 class="card-title" style="margin-top: 0.5rem">Biết đứng ở đâu, chạy hướng nào</h3>
+          <p class="text-muted">Sơ đồ sân tập nhìn từ trên xuống, bấm vào từng vị trí để xem giải thích.</p>
+        </article>
+        <article class="card">
+          <span class="badge badge-accent">Biểu đồ tiến độ</span>
+          <h3 class="card-title" style="margin-top: 0.5rem">Thấy rõ mình tiến bộ</h3>
+          <p class="text-muted">Quãng chạy, thời gian và điểm kỹ thuật theo từng tuần, so với mục tiêu.</p>
+        </article>
+      </div>
+    </section>
 
-      <article class="card">
-        <span class="badge badge-warning">SV2 phụ trách</span>
-        <h2 class="card-title">Vai trò Giáo viên (5 màn hình)</h2>
-        <p>Soạn giáo án tuần + sơ đồ sân SVG, quản lý thư viện video, chấm điểm kỹ thuật và tổ chức giải đấu.</p>
-        <ul>
-          <li><a href="./pages/teacher-dashboard.html">teacher-dashboard.html</a></li>
-          <li><a href="./pages/teacher-lesson-plan.html">teacher-lesson-plan.html</a></li>
-          <li><a href="./pages/teacher-move-video.html">teacher-move-video.html</a></li>
-          <li><a href="./pages/teacher-skill-grading.html">teacher-skill-grading.html</a></li>
-          <li><a href="./pages/teacher-tournament.html">teacher-tournament.html</a></li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <span class="badge badge-danger">SV3 phụ trách</span>
-        <h2 class="card-title">Vai trò Quản trị viên (3 màn hình)</h2>
-        <p>Quản trị tổng thể hệ thống, quản lý tài khoản giáo viên/học sinh theo khối lớp, cấu hình môn & sân bãi.</p>
-        <ul>
-          <li><a href="./pages/admin-dashboard.html">admin-dashboard.html</a></li>
-          <li><a href="./pages/admin-user-management.html">admin-user-management.html</a></li>
-          <li><a href="./pages/admin-sport-config.html">admin-sport-config.html</a></li>
-        </ul>
-      </article>
+    <!-- Điều hướng nhanh theo vai trò -->
+    <section aria-labelledby="roles-title">
+      <h2 class="section-title" id="roles-title">Dành cho từng vai trò</h2>
+      <div class="grid grid-4">
+        <article class="card">
+          <h3 class="card-title">Khách</h3>
+          <p class="text-muted">Xem giới thiệu môn, xem thử video công khai và gửi góp ý.</p>
+          <a class="btn btn-sm" href="./pages/visitor-sport-overview.html">Khám phá môn học</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Học sinh</h3>
+          <p class="text-muted">Học giáo án tuần, ghi nhật ký luyện tập, xem điểm và tiến độ.</p>
+          <a class="btn btn-sm btn-primary" href="./pages/login.html">Đăng nhập học sinh</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Giáo viên</h3>
+          <p class="text-muted">Soạn giáo án, quản lý video động tác, chấm điểm, tổ chức giải đấu.</p>
+          <a class="btn btn-sm" href="./pages/login.html">Đăng nhập giáo viên</a>
+        </article>
+        <article class="card">
+          <h3 class="card-title">Quản trị viên</h3>
+          <p class="text-muted">Duyệt tài khoản, quản lý người dùng, cấu hình môn và sân bãi.</p>
+          <a class="btn btn-sm" href="./pages/login.html">Đăng nhập quản trị</a>
+        </article>
+      </div>
     </section>
   </main>
 
   <footer id="app-footer" class="site-footer"></footer>
   <script src="./js/api.js"></script>
   <script src="./js/main.js"></script>
+  <script src="./js/modules/home.js"></script>
 </body>
 </html>

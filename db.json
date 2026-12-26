@@ -1,4 +1,163 @@
 {
+  "schedules": [
+    {
+      "id": 1,
+      "teacherId": 4,
+      "date": "2026-12-21",
+      "period": "Tiết 2 (07:50 - 08:35)",
+      "className": "10A1",
+      "sportId": 1,
+      "lessonPlanId": 1,
+      "venue": "Sân vận động",
+      "status": "upcoming"
+    },
+    {
+      "id": 2,
+      "teacherId": 4,
+      "date": "2026-12-22",
+      "period": "Tiết 4 (09:40 - 10:25)",
+      "className": "12A1",
+      "sportId": 3,
+      "lessonPlanId": 3,
+      "venue": "Bể bơi trường",
+      "status": "upcoming"
+    },
+    {
+      "id": 3,
+      "teacherId": 4,
+      "date": "2026-12-15",
+      "period": "Tiết 2 (07:50 - 08:35)",
+      "className": "10A1",
+      "sportId": 1,
+      "lessonPlanId": 1,
+      "venue": "Sân vận động",
+      "status": "completed"
+    },
+    {
+      "id": 4,
+      "teacherId": 5,
+      "date": "2026-12-21",
+      "period": "Tiết 3 (08:45 - 09:30)",
+      "className": "11A2",
+      "sportId": 2,
+      "lessonPlanId": 2,
+      "venue": "Sân bóng mini",
+      "status": "upcoming"
+    },
+    {
+      "id": 5,
+      "teacherId": 5,
+      "date": "2026-12-23",
+      "period": "Tiết 5 (10:35 - 11:20)",
+      "className": "11A1",
+      "sportId": 2,
+      "lessonPlanId": 2,
+      "venue": "Sân bóng mini",
+      "status": "upcoming"
+    }
+  ],
+  "notifications": [
+    {
+      "id": 1,
+      "userId": 1,
+      "type": "grading",
+      "title": "Giáo viên đã chấm bài xuất phát thấp",
+      "message": "Điểm trung bình 8.3. Xem nhận xét chi tiết ở trang Tiến độ thể lực.",
+      "link": "student-progress.html",
+      "read": false,
+      "createdAt": "2026-12-05T14:30:00Z"
+    },
+    {
+      "id": 2,
+      "userId": 1,
+      "type": "schedule",
+      "title": "Tiết thể dục sắp tới",
+      "message": "Thứ Hai 21/12, Tiết 2, Sân vận động. Ôn lại giáo án trước khi lên lớp.",
+      "link": "student-lesson-view.html",
+      "read": false,
+      "createdAt": "2026-12-20T18:00:00Z"
+    },
+    {
+      "id": 3,
+      "userId": 1,
+      "type": "system",
+      "title": "Nhắc ghi nhật ký luyện tập",
+      "message": "Bạn chưa ghi nhật ký tuần này.",
+      "link": "student-training-log.html",
+      "read": true,
+      "createdAt": "2026-12-19T18:00:00Z"
+    },
+    {
+      "id": 4,
+      "userId": 2,
+      "type": "tournament",
+      "title": "Giải bóng đá giao hữu khối 11 đã kết thúc",
+      "message": "Lớp 11A2 đứng nhất.",
+      "link": "student-dashboard.html",
+      "read": false,
+      "createdAt": "2026-11-26T09:00:00Z"
+    },
+    {
+      "id": 5,
+      "userId": 3,
+      "type": "schedule",
+      "title": "Giáo án mới cho lớp 12A1",
+      "message": "Thầy Hùng vừa cập nhật giáo án bơi ếch.",
+      "link": "student-lesson-view.html",
+      "read": false,
+      "createdAt": "2026-12-18T10:00:00Z"
+    },
+    {
+      "id": 6,
+      "userId": 4,
+      "type": "grading",
+      "title": "Có 2 bài đang chờ chấm kỹ thuật",
+      "message": "Hãy chấm điểm và nhận xét cho học sinh.",
+      "link": "teacher-skill-grading.html",
+      "read": false,
+      "createdAt": "2026-12-20T08:00:00Z"
+    },
+    {
+      "id": 7,
+      "userId": 4,
+      "type": "tournament",
+      "title": "Hội khỏe Phù Đổng sắp diễn ra",
+      "message": "Chạy 100m khối 10 diễn ra ngày 20/12/2026.",
+      "link": "teacher-tournament.html",
+      "read": true,
+      "createdAt": "2026-12-12T12:00:00Z"
+    },
+    {
+      "id": 8,
+      "userId": 4,
+      "type": "schedule",
+      "title": "Tiết dạy 10A1 hôm nay",
+      "message": "Tiết 2, Sân vận động, Giáo án Tuần 1.",
+      "link": "teacher-lesson-plan.html",
+      "read": false,
+      "createdAt": "2026-12-21T06:30:00Z"
+    },
+    {
+      "id": 9,
+      "userId": 5,
+      "type": "grading",
+      "title": "Có 1 bài đang chờ chấm kỹ thuật",
+      "message": "Học sinh Trần Quốc Bảo đã đến hạn chấm điểm.",
+      "link": "teacher-skill-grading.html",
+      "read": false,
+      "createdAt": "2026-12-19T08:00:00Z"
+    },
+    {
+      "id": 10,
+      "userId": 6,
+      "type": "system",
+      "title": "Học sinh mới cần duyệt",
+      "message": "Có tài khoản đang chờ duyệt trong trang Người dùng.",
+      "link": "admin-user-management.html",
+      "read": false,
+      "createdAt": "2026-12-20T09:00:00Z"
+    }
+  ],
   "users": [
     {
       "id": 1,
@@ -290,6 +449,32 @@
     }
   ],
   "skillScores": [
+    {
+      "id": 3,
+      "studentId": 3,
+      "lessonPlanId": 3,
+      "teacherId": 4,
+      "postureScore": null,
+      "techniqueScore": null,
+      "enduranceScore": null,
+      "totalScore": null,
+      "comment": "",
+      "status": "pending",
+      "gradedAt": null
+    },
+    {
+      "id": 4,
+      "studentId": 2,
+      "lessonPlanId": 1,
+      "teacherId": 4,
+      "postureScore": null,
+      "techniqueScore": null,
+      "enduranceScore": null,
+      "totalScore": null,
+      "comment": "",
+      "status": "pending",
+      "gradedAt": null
+    },
     {
       "id": 1,
       "studentId": 1,

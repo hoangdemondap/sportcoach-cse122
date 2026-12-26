@@ -9,20 +9,124 @@
 </head>
 <body data-role="admin">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-danger">SV3 · Quản trị viên · CRUD: C/R/U/D (Lưu trữ)</span>
-        <h1 class="page-title">Quản lý tài khoản & Khối lớp</h1>
-        <p class="page-subtitle">Tạo, sửa, gán khối lớp và lưu trữ tài khoản giáo viên/học sinh (`users`).</p>
+        <h1 class="page-title">Quản lý người dùng</h1>
+        <p class="page-subtitle">Tạo, sửa, duyệt, gán lớp và lưu trữ tài khoản giáo viên / học sinh.</p>
       </div>
+      <button class="btn btn-primary" type="button" id="add-user">+ Thêm tài khoản</button>
     </section>
-    <article class="card">
-      <p>TODO SV3: Bảng danh sách `users`, lọc theo vai trò/trạng thái, form thêm/sửa tài khoản và nút Lưu trữ (`status: "archived"`).</p>
-    </article>
+
+    <div class="tabs" role="tablist" aria-label="Chế độ xem">
+      <button class="tab" type="button" role="tab" id="tab-users" aria-selected="true" aria-controls="panel-users">Người dùng</button>
+      <button class="tab" type="button" role="tab" id="tab-classes" aria-selected="false" aria-controls="panel-classes">Khối lớp</button>
+    </div>
+
+    <section id="panel-users" role="tabpanel" aria-labelledby="tab-users">
+      <div class="toolbar" role="search">
+        <label class="sr-only" for="f-search">Tìm theo tên hoặc email</label>
+        <input class="form-control" type="search" id="f-search" placeholder="Tìm theo tên, email…" />
+        <label class="sr-only" for="f-role">Lọc vai trò</label>
+        <select class="form-control filter-select" id="f-role">
+          <option value="">Tất cả vai trò</option>
+          <option value="student">Học sinh</option>
+          <option value="teacher">Giáo viên</option>
+          <option value="admin">Quản trị viên</option>
+        </select>
+        <label class="sr-only" for="f-grade">Lọc khối</label>
+        <select class="form-control filter-select" id="f-grade">
+          <option value="">Tất cả khối</option>
+          <option value="10">Khối 10</option>
+          <option value="11">Khối 11</option>
+          <option value="12">Khối 12</option>
+        </select>
+        <label class="sr-only" for="f-status">Lọc trạng thái</label>
+        <select class="form-control filter-select" id="f-status">
+          <option value="">Tất cả trạng thái</option>
+          <option value="active">Hoạt động</option>
+          <option value="pending">Chờ duyệt</option>
+          <option value="rejected">Bị từ chối</option>
+          <option value="archived">Lưu trữ</option>
+        </select>
+      </div>
+
+      <div class="bulk-bar" id="bulk-bar" hidden>
+        <span id="bulk-count"></span>
+        <button class="btn btn-primary btn-sm" type="button" id="bulk-approve">Duyệt các tài khoản chờ</button>
+        <button class="btn btn-accent btn-sm" type="button" id="bulk-archive">Lưu trữ</button>
+        <button class="btn btn-sm" type="button" id="bulk-clear">Bỏ chọn</button>
+      </div>
+
+      <article class="card table-card">
+        <div id="user-table" aria-live="polite">
+          <div class="skeleton" style="height: 320px"></div>
+        </div>
+        <div class="pager-row" id="pager-row"></div>
+      </article>
+    </section>
+
+    <section id="panel-classes" role="tabpanel" aria-labelledby="tab-classes" hidden>
+      <div class="grid grid-3" id="class-grid"></div>
+    </section>
   </main>
+
+  <!-- Hộp thoại thêm / sửa tài khoản -->
+  <div class="modal-backdrop" id="user-modal" hidden>
+    <div class="modal modal-wide" role="dialog" aria-modal="true" aria-labelledby="user-modal-title">
+      <h2 class="card-title" id="user-modal-title">Thêm tài khoản</h2>
+      <form id="user-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="u-name">Họ và tên</label>
+          <input class="form-control" type="text" id="u-name" maxlength="60" autocomplete="off" />
+          <span class="form-error" id="u-name-error" hidden></span>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u-email">Email</label>
+          <input class="form-control" type="email" id="u-email" maxlength="80" autocomplete="off" />
+          <span class="form-error" id="u-email-error" hidden></span>
+        </div>
+        <div class="form-2col">
+          <div class="form-group">
+            <label class="form-label" for="u-role">Vai trò</label>
+            <select class="form-control" id="u-role">
+              <option value="student">Học sinh</option>
+              <option value="teacher">Giáo viên</option>
+              <option value="admin">Quản trị viên</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="u-grade" id="u-grade-label">Lớp</label>
+            <input class="form-control" type="text" id="u-grade" list="grade-list" placeholder="VD: 10A1" />
+            <datalist id="grade-list"></datalist>
+            <span class="form-hint" id="u-grade-hint">Học sinh: khối 10–12 + "A" + số lớp, VD 11A2.</span>
+            <span class="form-error" id="u-grade-error" hidden></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="u-status">Trạng thái</label>
+          <select class="form-control" id="u-status">
+            <option value="active">Hoạt động</option>
+            <option value="pending">Chờ duyệt</option>
+            <option value="rejected">Bị từ chối</option>
+            <option value="archived">Lưu trữ</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button class="btn" type="button" id="user-cancel">Huỷ</button>
+          <button class="btn btn-primary" type="submit" id="user-save">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/admin-common.js"></script>
+  <script src="../js/modules/admin-user-management.js"></script>
 </body>
 </html>
+

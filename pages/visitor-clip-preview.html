@@ -3,24 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Xem thử clip động tác — SportCoach</title>
+  <title>Xem thử video động tác — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
 <body data-role="visitor">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
-    <section class="page-header">
+    <div class="page-header">
       <div>
-        <span class="badge badge-neutral">SV1 · Khách · CRUD: R</span>
-        <h1 class="page-title">Thư viện video động tác công khai</h1>
-        <p class="page-subtitle">Hiển thị các video có `isPublic: true` từ `moves` trong Mock API.</p>
+        <h1 class="page-title">Xem thử video động tác</h1>
+        <p class="page-subtitle">Video công khai cho khách. Đăng nhập để xem đầy đủ từng bước và luyện tập.</p>
       </div>
+    </div>
+
+    <!-- JS điền nội dung: trình phát + các bước, hoặc trạng thái tải/rỗng/lỗi -->
+    <div id="clip-area" aria-live="polite">
+      <div class="visitor-layout">
+        <div class="skeleton" style="aspect-ratio: 16 / 9"></div>
+        <div class="skeleton" style="height: 320px"></div>
+      </div>
+    </div>
+
+    <section aria-labelledby="related-title">
+      <h2 class="section-title" id="related-title">Video công khai khác</h2>
+      <div id="related-list" class="grid grid-3"></div>
     </section>
-    <section id="public-moves" class="grid grid-2"></section>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/visitor-clip-preview.js"></script>
 </body>
 </html>

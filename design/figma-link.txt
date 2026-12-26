@@ -1,6 +1,26 @@
-Figma / Canva Design Links — SportCoach (BTL-32)
-====================================================
-- Sitemap & User Flow: [Chèn link Figma/Canva tại đây]
-- Wireframe & Mockup Desktop (1440px): [Chèn link Figma/Canva tại đây]
-- Mockup Mobile / Responsive (375px): [Chèn link Figma/Canva tại đây]
-- UI Component Kit & States (Loading / Empty / Error / Disabled): [Chèn link Figma/Canva tại đây]
+Figma Design Links — SportCoach (BTL-32 · Light UI)
+=====================================================
+- File chính thức: https://www.figma.com/design/Shrq8pn6zzaXgM84cJKbaS
+- Phong cách: nền sáng #F8FAFC, xanh lá #16A34A (chính), cam #F97316 và xanh dương #0EA5E9 (điểm nhấn), font Be Vietnam Pro.
+
+Nội dung (Page 1):
+- Mockup Desktop (1440px), 24 màn hình xếp lưới 6 cột theo thứ tự 01 → 24:
+  1. Dùng chung: index, login, register, forgot-password, profile, settings, notifications, 404, 403
+  2. Khách: visitor-sport-overview, visitor-clip-preview, visitor-sport-feedback
+  3. Học sinh (SV1): student-dashboard, student-lesson-view (Mục 11: Cách 1, 2, 5),
+     student-training-log (Cách 4), student-progress (Cách 3)
+  4. Giáo viên (SV2): teacher-dashboard, teacher-lesson-plan (Cách 2), teacher-move-video,
+     teacher-skill-grading, teacher-tournament
+  5. Quản trị (SV3): admin-dashboard, admin-user-management, admin-sport-config
+- Khung "SportCoach – Trang chủ": bản layer chỉnh sửa được của index.html.
+- Ảnh PNG của từng màn hình: design/mockups/
+
+- Mockup Mobile (375px), hàng dưới cùng trong Figma, 11 màn hình SV1 phụ trách:
+  index, login, register, forgot-password, 3 màn Khách, 4 màn Học sinh
+  (menu chuyển thành thanh điều hướng dưới cùng 5 mục, các cột xếp chồng 1 cột).
+  Ảnh PNG: design/mockups/mobile/
+- UI Component Kit & States (Loading / Empty / Error / Success / Disabled):
+  trang tra cứu docs/ui-kit.html (dùng chính css/style.css), ảnh design/mockups/00-ui-kit.png
+
+Chưa có (cần bổ sung):
+- Sitemap & User Flow: [chưa có]

@@ -9,35 +9,96 @@
 </head>
 <body data-role="visitor">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
-    <article class="card" style="max-width: 560px; margin-inline: auto;">
-      <span class="badge badge-neutral">SV1 · Màn hình dùng chung</span>
-      <h1 class="page-title">Đăng ký tài khoản</h1>
-      <p class="page-subtitle">Cần hoàn thiện validation: họ tên, email trường, vai trò, khối lớp.</p>
-      <form id="register-form" style="margin-top: 1rem;">
+    <section class="card auth-card" style="max-width: 640px" aria-labelledby="reg-title">
+      <h1 class="page-title" id="reg-title">Tạo tài khoản SportCoach</h1>
+      <p class="page-subtitle">Tài khoản mới sẽ được quản trị viên duyệt trước khi sử dụng.</p>
+
+      <!-- Hiện khi đăng ký thành công -->
+      <div id="reg-success" class="state-box success" role="status" hidden style="margin-top: 1rem">
+        <strong>Đăng ký thành công!</strong>
+        <span>Tài khoản đang chờ quản trị viên duyệt. Bạn sẽ đăng nhập được sau khi tài khoản được kích hoạt.</span>
+        <a class="btn btn-primary" href="./login.html">Về trang đăng nhập</a>
+      </div>
+      <div id="reg-status" aria-live="polite" style="margin-top: 1rem"></div>
+
+      <form id="register-form" novalidate style="margin-top: 1rem">
         <div class="form-group">
           <label class="form-label" for="reg-name">Họ và tên</label>
-          <input class="form-control" id="reg-name" required />
+          <input class="form-control" id="reg-name" autocomplete="name" placeholder="vd: Nguyễn Minh Anh" aria-describedby="reg-name-error" />
+          <span class="form-error" id="reg-name-error" hidden></span>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="reg-email">Email</label>
-          <input class="form-control" id="reg-email" type="email" required />
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-email">Email</label>
+            <input class="form-control" id="reg-email" type="email" autocomplete="email" placeholder="ten@sportcoach.edu.vn" aria-describedby="reg-email-error" />
+            <span class="form-error" id="reg-email-error" hidden></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-dob">Ngày sinh</label>
+            <input class="form-control" id="reg-dob" type="date" aria-describedby="reg-dob-error" />
+            <span class="form-error" id="reg-dob-error" hidden></span>
+          </div>
         </div>
-        <div class="form-group">
-          <label class="form-label" for="reg-grade">Khối lớp</label>
-          <select class="form-control" id="reg-grade">
-            <option value="10A1">10A1</option>
-            <option value="11A2">11A2</option>
-            <option value="12A1">12A1</option>
+
+        <fieldset class="form-group" style="border: 0; padding: 0; margin: 0 0 1rem">
+          <legend class="form-label">Vai trò</legend>
+          <div class="segmented">
+            <input type="radio" name="reg-role" id="role-student" value="student" checked />
+            <label for="role-student">Học sinh</label>
+            <input type="radio" name="reg-role" id="role-teacher" value="teacher" />
+            <label for="role-teacher">Giáo viên</label>
+          </div>
+        </fieldset>
+
+        <div class="form-group" id="grade-group">
+          <label class="form-label" for="reg-grade">Lớp</label>
+          <select class="form-control" id="reg-grade" aria-describedby="reg-grade-error">
+            <option value="">-- Chọn lớp --</option>
+            <optgroup label="Khối 10"><option>10A1</option><option>10A2</option><option>10A3</option></optgroup>
+            <optgroup label="Khối 11"><option>11A1</option><option>11A2</option><option>11A3</option></optgroup>
+            <optgroup label="Khối 12"><option>12A1</option><option>12A2</option><option>12A3</option></optgroup>
           </select>
+          <span class="form-error" id="reg-grade-error" hidden></span>
         </div>
-        <button class="btn btn-primary" type="submit">Tạo tài khoản (Mock)</button>
-        <a class="btn" href="./login.html">Quay lại đăng nhập</a>
+
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label class="form-label" for="reg-password">Mật khẩu</label>
+            <div class="password-field">
+              <input class="form-control" id="reg-password" type="password" autocomplete="new-password" aria-describedby="reg-password-hint reg-password-error" />
+              <button class="btn btn-sm" type="button" data-toggle-password="reg-password" aria-label="Hiện mật khẩu" aria-pressed="false">Hiện</button>
+            </div>
+            <div class="strength" id="reg-strength" data-score="0" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+            <span class="form-hint" id="reg-password-hint">Ít nhất 8 ký tự, có chữ và số. <b id="reg-strength-label"></b></span>
+            <span class="form-error" id="reg-password-error" hidden></span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-confirm">Xác nhận mật khẩu</label>
+            <input class="form-control" id="reg-confirm" type="password" autocomplete="new-password" aria-describedby="reg-confirm-error" />
+            <span class="form-error" id="reg-confirm-error" hidden></span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="check"><input type="checkbox" id="reg-terms" aria-describedby="reg-terms-error" /> Tôi đồng ý với điều khoản sử dụng của SportCoach</label>
+          <span class="form-error" id="reg-terms-error" hidden></span>
+        </div>
+
+        <button class="btn btn-primary btn-block" id="reg-submit" type="submit">Tạo tài khoản</button>
+        <p class="text-muted" style="text-align: center; margin-bottom: 0">
+          Đã có tài khoản? <a href="./login.html"><b>Đăng nhập</b></a>
+        </p>
       </form>
-    </article>
+    </section>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/register.js"></script>
 </body>
 </html>

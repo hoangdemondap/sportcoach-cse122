@@ -9,31 +9,89 @@
 </head>
 <body>
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
-    <article class="card">
-      <span class="badge badge-danger">SV3 · Màn hình dùng chung</span>
-      <h1 class="page-title">Cài đặt hệ thống</h1>
-      <p class="page-subtitle">Chuyển đổi chế độ Sáng/Tối và đặt lại dữ liệu LocalStorage.</p>
-      <div style="display: flex; gap: 0.75rem; margin-top: 1rem; flex-wrap: wrap;">
-        <button class="btn btn-primary" id="toggle-theme" type="button">Đổi giao diện Sáng / Tối</button>
-        <button class="btn btn-danger" id="reset-cache" type="button">Khôi phục dữ liệu mẫu db.json</button>
+    <div class="page-header">
+      <div>
+        <h1 class="page-title">Cài đặt</h1>
+        <p class="page-subtitle">Tùy chỉnh giao diện và quản lý dữ liệu thử nghiệm trên trình duyệt này.</p>
       </div>
-    </article>
+    </div>
+
+    <!-- Thanh tab: JS đổi aria-selected và ẩn/hiện panel tương ứng -->
+    <div class="tabs" role="tablist" aria-label="Nhóm cài đặt">
+      <button class="tab" role="tab" type="button" id="tab-display" aria-controls="panel-display" aria-selected="true">Giao diện</button>
+      <button class="tab" role="tab" type="button" id="tab-data" aria-controls="panel-data" aria-selected="false" tabindex="-1">Dữ liệu</button>
+      <button class="tab" role="tab" type="button" id="tab-account" aria-controls="panel-account" aria-selected="false" tabindex="-1">Tài khoản</button>
+    </div>
+
+    <!-- Tab 1: Giao diện -->
+    <section class="card settings-panel" id="panel-display" role="tabpanel" aria-labelledby="tab-display">
+      <h2 class="card-title">Chế độ hiển thị</h2>
+      <p class="text-muted">Chọn giao diện phù hợp khi tập ngoài trời hoặc buổi tối.</p>
+
+      <fieldset class="theme-options">
+        <legend class="sr-only">Chế độ hiển thị</legend>
+        <label class="theme-card">
+          <input type="radio" name="theme" value="light" />
+          <span class="theme-preview theme-preview-light" aria-hidden="true"><i></i><b></b><em></em></span>
+          <span class="theme-name">Sáng</span>
+        </label>
+        <label class="theme-card">
+          <input type="radio" name="theme" value="dark" />
+          <span class="theme-preview theme-preview-dark" aria-hidden="true"><i></i><b></b><em></em></span>
+          <span class="theme-name">Tối</span>
+        </label>
+      </fieldset>
+
+      <div class="form-group" style="margin-top: 1.5rem">
+        <div class="settings-row">
+          <label class="form-label" for="font-size" style="margin: 0">Cỡ chữ</label>
+          <output id="font-size-value" for="font-size">16 px</output>
+        </div>
+        <input id="font-size" type="range" min="14" max="20" step="1" value="16" class="settings-range" aria-describedby="font-size-hint" />
+        <span class="form-hint" id="font-size-hint">Nhỏ (14 px) — Lớn (20 px). Áp dụng cho toàn bộ hệ thống.</span>
+      </div>
+
+      <div class="modal-actions">
+        <button class="btn" type="button" id="reset-display">Khôi phục mặc định</button>
+        <button class="btn btn-primary" type="button" id="save-display">Lưu cài đặt</button>
+      </div>
+    </section>
+
+    <!-- Tab 2: Dữ liệu -->
+    <section class="card settings-panel" id="panel-data" role="tabpanel" aria-labelledby="tab-data" hidden>
+      <h2 class="card-title">Dữ liệu thử nghiệm (Mock API)</h2>
+      <p class="text-muted">
+        Khi chưa bật JSON Server, mọi thay đổi (đăng ký, nhật ký tập, chấm điểm…) được lưu tạm trong trình duyệt.
+        Khôi phục sẽ xóa các thay đổi đó và nạp lại dữ liệu gốc từ <code>db.json</code>.
+      </p>
+      <div id="data-status" aria-live="polite" style="margin: 1rem 0"></div>
+      <button class="btn btn-danger" type="button" id="open-reset">Khôi phục dữ liệu mẫu</button>
+    </section>
+
+    <!-- Tab 3: Tài khoản -->
+    <section class="card settings-panel" id="panel-account" role="tabpanel" aria-labelledby="tab-account" hidden>
+      <h2 class="card-title">Tài khoản</h2>
+      <div id="account-info"></div>
+    </section>
   </main>
+
+  <!-- Hộp thoại xác nhận khôi phục dữ liệu -->
+  <div class="modal-backdrop" id="reset-modal" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="reset-title" aria-describedby="reset-desc">
+      <h2 class="card-title" id="reset-title">Khôi phục dữ liệu mẫu?</h2>
+      <p id="reset-desc" class="text-muted">Mọi thay đổi bạn đã tạo trên trình duyệt này sẽ bị xóa. Thao tác không thể hoàn tác.</p>
+      <div class="modal-actions">
+        <button class="btn" type="button" id="cancel-reset">Hủy</button>
+        <button class="btn btn-danger" type="button" id="confirm-reset">Khôi phục</button>
+      </div>
+    </div>
+  </div>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    document.getElementById("toggle-theme").addEventListener("click", () => {
-      const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem("sportcoach_theme", next);
-      SportCoachUI.showToast(`Đã chuyển sang chế độ ${next === "dark" ? "Tối" : "Sáng"}.`);
-    });
-    document.getElementById("reset-cache").addEventListener("click", () => {
-      SportCoachAPI.resetLocalCache();
-      SportCoachUI.showToast("Đã xóa cache cục bộ. Dữ liệu sẽ nạp lại từ db.json.");
-    });
-  </script>
+  <script src="../js/modules/settings.js"></script>
 </body>
 </html>

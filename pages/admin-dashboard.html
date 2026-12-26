@@ -9,40 +9,56 @@
 </head>
 <body data-role="admin">
   <header id="app-header" class="site-header"></header>
+
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-danger">SV3 · Quản trị viên · CRUD: R</span>
-        <h1 class="page-title">Bảng điều khiển Quản trị viên</h1>
-        <p class="page-subtitle">Thống kê tài khoản, môn thể thao hoạt động, giáo án và nhật ký toàn trường.</p>
+        <h1 class="page-title">Tổng quan hệ thống</h1>
+        <p class="page-subtitle" id="admin-sub">Số liệu toàn trường: tài khoản, học liệu, nhật ký luyện tập và góp ý.</p>
       </div>
+      <a class="btn btn-primary" href="./admin-user-management.html">Quản lý người dùng</a>
     </section>
-    <section id="admin-stats" class="grid grid-4"></section>
+
+    <!-- JS điền 5 ô số liệu, hoặc trạng thái lỗi -->
+    <section class="grid grid-5" id="admin-stats" aria-label="Số liệu tổng quan">
+      <div class="skeleton admin-stat-skeleton"></div>
+      <div class="skeleton admin-stat-skeleton"></div>
+      <div class="skeleton admin-stat-skeleton"></div>
+      <div class="skeleton admin-stat-skeleton"></div>
+      <div class="skeleton admin-stat-skeleton"></div>
+    </section>
+
+    <div class="admin-row">
+      <article class="card" aria-labelledby="activity-title">
+        <h2 class="card-title" id="activity-title">Quãng đường tập theo tuần (toàn trường)</h2>
+        <p class="text-muted admin-caption">Tổng số mét chạy trong nhật ký của tất cả học sinh.</p>
+        <div class="chart-wrap" id="activity-area">
+          <canvas id="activity-chart" role="img" aria-label="Biểu đồ quãng đường tập theo tuần"></canvas>
+        </div>
+      </article>
+
+      <article class="card" aria-labelledby="donut-title">
+        <h2 class="card-title" id="donut-title">Học liệu theo môn</h2>
+        <p class="text-muted admin-caption">Số giáo án + video động tác của từng môn.</p>
+        <div class="donut-box" id="donut-box"></div>
+      </article>
+    </div>
+
+    <article class="card admin-section" aria-labelledby="todo-title">
+      <div class="row-between">
+        <h2 class="card-title" id="todo-title">Việc cần xử lý</h2>
+        <span class="badge badge-warning" id="todo-count"></span>
+      </div>
+      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+    </article>
   </main>
+
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
-  <script>
-    (async function () {
-      const el = document.getElementById("admin-stats");
-      SportCoachUI.renderState(el, "loading", "Đang tải thống kê hệ thống...");
-      try {
-        const [users, sports, lessonPlans, trainingLogs] = await Promise.all([
-          SportCoachAPI.list("users"),
-          SportCoachAPI.list("sports"),
-          SportCoachAPI.list("lessonPlans"),
-          SportCoachAPI.list("trainingLogs"),
-        ]);
-        el.innerHTML = `
-          <article class="card"><h2 class="card-title">Người dùng</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${users.length}</p></article>
-          <article class="card"><h2 class="card-title">Môn thể thao</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${sports.length}</p></article>
-          <article class="card"><h2 class="card-title">Giáo án</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${lessonPlans.length}</p></article>
-          <article class="card"><h2 class="card-title">Nhật ký tập</h2><p style="font-size:1.8rem;font-weight:700;margin:0;">${trainingLogs.length}</p></article>
-        `;
-      } catch (err) {
-        SportCoachUI.renderState(el, "error", "Không thể tải số liệu quản trị.");
-      }
-    })();
-  </script>
+  <!-- Dùng lại hàm vẽ biểu đồ của SV1 (student-common.js đã có trên dev) -->
+  <script src="../js/modules/student-common.js"></script>
+  <script src="../js/modules/admin-common.js"></script>
+  <script src="../js/modules/admin-dashboard.js"></script>
 </body>
 </html>
