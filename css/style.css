@@ -3331,3 +3331,27 @@ tbody tr:hover {
   }
 }
 
+/* SV2 · Giáo viên — màn Giáo viên, Hồ sơ, Thông báo */
+.modal.modal-wide { width: min(680px, 100%); }
+.modal { max-height: 90vh; overflow-y: auto; }
+.sv2-split { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 1rem; align-items: start; }
+.sv2-list { display: grid; gap: 0.5rem; margin: 0.75rem 0 0; padding: 0; list-style: none; }
+.sv2-item { display: block; width: 100%; padding: 0.7rem 0.8rem; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-alt); color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.sv2-item small { display: block; color: var(--text-muted); }
+.sv2-item[aria-current="true"] { border-color: var(--primary); background: var(--primary-soft); }
+.sv2-check { display: inline-flex; align-items: center; gap: 0.4rem; margin: 0 0.9rem 0.4rem 0; font-weight: 400; }
+.sv2-check input { width: auto; }
+.sv2-field { background: #e7f5ea; border: 1px solid #9ccaa8; border-radius: 10px; cursor: crosshair; }
+.sv2-zone { cursor: pointer; }
+.sv2-zone:focus-visible circle { stroke: var(--accent); stroke-width: 3; }
+.sv2-table input { min-width: 4.5rem; }
+.notif-item { display: flex; gap: 0.75rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); }
+.notif-item:last-child { border-bottom: 0; }
+.notif-dot { flex: none; width: 10px; height: 10px; margin-top: 0.45rem; border-radius: 50%; background: var(--primary); }
+.notif-item.is-read .notif-dot { visibility: hidden; }
+.notif-item.is-read strong { font-weight: 400; }
+.profile-grid { display: grid; gap: 0.25rem 1.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) { .sv2-split, .profile-grid { grid-template-columns: 1fr; } }
+/* Thẻ trong lưới không bị bảng đẩy rộng ra trên điện thoại */
+#dash .card { min-width: 0; }
+
