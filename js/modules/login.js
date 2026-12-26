@@ -4,7 +4,7 @@
  * Luồng xử lý:
  * 1. Kiểm tra hợp lệ: email đúng định dạng, mật khẩu ít nhất 6 ký tự.
  * 2. Tìm email trong bảng `users` qua SportCoachAPI (JSON Server hoặc db.json/localStorage).
- * 3. Kiểm tra trạng thái tài khoản: active → cho vào; pending → chờ duyệt; archived → bị khóa.
+ * 3. Kiểm tra trạng thái tài khoản: active → cho vào; pending → chờ duyệt; rejected → bị từ chối; archived → bị khóa.
  * 4. Lưu người dùng vào phiên (SportCoachUI.setSessionUser) rồi chuyển tới bảng điều khiển đúng vai trò.
  *
  * Ghi chú: db.json không lưu mật khẩu (Mock API), nên chỉ kiểm tra độ dài mật khẩu, không so khớp.
@@ -66,6 +66,10 @@
       }
       if (user.status === "pending") {
         showStatus("warning", "Tài khoản đang chờ quản trị viên duyệt. Vui lòng quay lại sau.");
+        return;
+      }
+      if (user.status === "rejected") {
+        showStatus("error", "Tài khoản đã bị từ chối. Liên hệ quản trị viên nếu bạn nghĩ đây là nhầm lẫn.");
         return;
       }
       if (user.status === "archived") {
