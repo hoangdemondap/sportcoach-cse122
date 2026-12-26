@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chấm điểm kỹ thuật — SportCoach</title>
+  <title>Chấm kỹ thuật — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
@@ -12,17 +12,28 @@
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: R/U (Đang chờ / Hoàn thành)</span>
-        <h1 class="page-title">Chấm điểm kỹ thuật học sinh</h1>
-        <p class="page-subtitle">Chấm điểm tư thế, kỹ thuật, thể lực (thang 0–10) và ghi nhận xét vào `skillScores`.</p>
+        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: R/U</span>
+        <h1 class="page-title">Chấm điểm kỹ thuật</h1>
+        <p class="page-subtitle">Chấm tư thế, kỹ thuật, thể lực (0–10) và ghi nhận xét cho từng học sinh.</p>
       </div>
     </section>
-    <article class="card">
-      <p>TODO SV2: Lọc học sinh theo trạng thái `pending` / `completed`, validation điểm 0–10, tự tính điểm trung bình và cập nhật trạng thái hoàn thành.</p>
-    </article>
+    <div class="toolbar">
+      <div class="tabs" role="tablist" aria-label="Trạng thái bài chấm">
+        <button class="tab" role="tab" type="button" id="gr-tab-pending" data-tab="pending" aria-selected="true">Đang chờ</button>
+        <button class="tab" role="tab" type="button" id="gr-tab-completed" data-tab="completed" aria-selected="false" tabindex="-1">Hoàn thành</button>
+      </div>
+      <div class="form-group"><label class="form-label" for="gr-class">Lớp</label><select class="form-control" id="gr-class"><option value="">Tất cả lớp</option></select></div>
+    </div>
+    <div class="sv2-split">
+      <aside class="card" id="gr-side" aria-live="polite"></aside>
+      <section class="card" id="gr-detail"><div class="state-box empty">Chọn một học sinh trong danh sách để chấm điểm.</div></section>
+    </div>
   </main>
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/teacher-common.js"></script>
+  <script src="../js/modules/teacher-skill-grading.js"></script>
 </body>
 </html>

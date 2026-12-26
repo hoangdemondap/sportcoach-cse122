@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Quản lý video động tác — SportCoach</title>
+  <title>Video động tác — SportCoach</title>
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/responsive.css" />
 </head>
@@ -12,17 +12,23 @@
   <main class="page-main container">
     <section class="page-header">
       <div>
-        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: C/R/U/D (Vô hiệu hóa)</span>
-        <h1 class="page-title">Thư viện video động tác</h1>
-        <p class="page-subtitle">Thêm, sửa, phân loại theo môn thể thao và bật/tắt trạng thái vô hiệu hóa (`moves`).</p>
+        <span class="badge badge-warning">SV2 · Giáo viên · CRUD: C/R/U/D</span>
+        <h1 class="page-title">Quản lý video động tác</h1>
+        <p class="page-subtitle">Thêm, sửa, vô hiệu hóa video kỹ thuật và phân loại theo môn thể thao.</p>
       </div>
     </section>
-    <article class="card">
-      <p>TODO SV2: Bộ lọc theo môn (`sports`), tìm kiếm tiêu đề động tác, form CRUD `moves` kèm điểm kỹ thuật (`keyPoints`) và lỗi thường gặp (`commonErrors`).</p>
-    </article>
+    <div class="toolbar">
+      <div class="form-group"><label class="form-label" for="mv-q">Tìm kiếm</label><input class="form-control" type="search" id="mv-q" placeholder="Tìm theo tên động tác" /></div>
+      <div class="form-group"><label class="form-label" for="mv-sport">Môn thể thao</label><select class="form-control" id="mv-sport"><option value="">Tất cả môn</option></select></div>
+      <button class="btn btn-primary" type="button" id="mv-add">+ Thêm video</button>
+    </div>
+    <article class="card" id="mv-list" aria-live="polite"></article>
   </main>
   <footer id="app-footer" class="site-footer"></footer>
   <script src="../js/api.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/modules/form-helpers.js"></script>
+  <script src="../js/modules/teacher-common.js"></script>
+  <script src="../js/modules/teacher-move-video.js"></script>
 </body>
 </html>
