@@ -108,7 +108,8 @@
   });
   document.querySelector(".tabs").addEventListener("click", (e) => {
     const b = e.target.closest("[data-tab]");
-    if (b) { tab = b.dataset.tab; sel = null; renderList(); }
+    // Giữ học sinh đang chấm: form bên phải vẫn mở nên đổi tab xong vẫn lưu được, không mất điểm đang nhập
+    if (b) { tab = b.dataset.tab; renderList(); }
   });
   classSel.addEventListener("change", renderList);
   load();
