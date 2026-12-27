@@ -195,6 +195,17 @@
     return match ? Number(match[1]) : null;
   }
 
+  /** Môn học sinh được thấy: chưa bị Quản trị tắt */
+  function isSportOpen(sports, sportId) {
+    const sport = sports.find((s) => s.id === sportId);
+    return !sport || sport.status === "active";
+  }
+
+  /** Giáo án học sinh được thấy: đang hoạt động và môn chưa bị Quản trị tắt */
+  function openPlans(plans, sports) {
+    return plans.filter((p) => p.status === "active" && isSportOpen(sports, p.sportId));
+  }
+
   /** Giáo án hiện hành của học sinh: đang hoạt động, đúng khối lớp, tuần mới nhất */
   function pickCurrentPlan(plans, grade) {
     const active = plans.filter((p) => p.status === "active");
@@ -439,6 +450,8 @@
     getLessonProgress,
     saveLessonProgress,
     phaseMinutes,
+    isSportOpen,
+    openPlans,
     pickCurrentPlan,
     cssVar,
     drawLineChart,
