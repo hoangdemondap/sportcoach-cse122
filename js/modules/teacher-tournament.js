@@ -29,17 +29,18 @@
   }
 
   async function openForm(t) {
-    const v = t || { grade: `Khối ${lv[0]}`, status: "upcoming", sportId: sports[0] && sports[0].id };
+    const v = t || { grade: `Khối ${lv[0]}`, status: "upcoming", sportId: T.firstSportId(sports) };
     await T.openModal({
       title: t ? "Sửa giải đấu" : "Tạo giải đấu",
       wide: true,
       body: T.field({ id: "t-name", label: "Tên giải", value: v.name }) +
-        `<div class="form-row">${T.field({ id: "t-sport", label: "Môn thể thao", type: "select", options: sports.map((s) => [s.id, s.name]), value: v.sportId })}${T.field({ id: "t-grade", label: "Khối lớp", type: "select", options: lv.map((n) => [`Khối ${n}`, `Khối ${n}`]), value: v.grade })}</div>` +
+        `<div class="form-row">${T.field({ id: "t-sport", label: "Môn thể thao", type: "select", options: T.sportOptions(sports, v.sportId), value: v.sportId })}${T.field({ id: "t-grade", label: "Khối lớp", type: "select", options: lv.map((n) => [`Khối ${n}`, `Khối ${n}`]), value: v.grade })}</div>` +
         `<div class="form-row">${T.field({ id: "t-date", label: "Ngày diễn ra", type: "date", value: v.eventDate })}${T.field({ id: "t-status", label: "Trạng thái", type: "select", options: [["upcoming", "Sắp diễn ra"], ["completed", "Hoàn thành"]], value: v.status })}</div>` +
         T.field({ id: "t-loc", label: "Địa điểm (tùy chọn)", value: v.location }),
       onSubmit: async (form) => {
         const g = (id) => form.querySelector(`#${id}`);
         if (!FORM.validate([{ input: g("t-name"), check: (x) => (x.length < 5 ? "Tên giải tối thiểu 5 ký tự." : "") },
+          { input: g("t-sport"), check: T.checkSport },
           { input: g("t-date"), check: (x) => (/^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(new Date(x).getTime()) ? "" : "Chọn ngày diễn ra hợp lệ.") }])) return false;
         const body = { name: g("t-name").value.trim(), sportId: Number(g("t-sport").value), grade: g("t-grade").value, eventDate: g("t-date").value, status: g("t-status").value, location: g("t-loc").value.trim() };
         const saved = t ? await API.update("tournaments", t.id, body) : await API.create("tournaments", { ...body, rankings: [] });
