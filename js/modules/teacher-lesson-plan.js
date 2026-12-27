@@ -17,7 +17,7 @@
   let cur = null;
 
   const blank = () => ({
-    id: null, title: "", grade: String(lv[0]), week: 1, sportId: sports[0] ? sports[0].id : "", teacherId: me.id, moveIds: [], durationMinutes: 45,
+    id: null, title: "", grade: String(lv[0]), week: 1, sportId: T.firstSportId(sports), teacherId: me.id, moveIds: [], durationMinutes: 45,
     phases: { warmup: "10 phút: ", main: "28 phút: ", cooldown: "7 phút: " }, fieldZones: [], status: "draft",
   });
 
@@ -44,7 +44,7 @@
         <h2 class="card-title">${cur.id ? "Sửa giáo án" : "Giáo án mới"}</h2>
         ${T.field({ id: "lp-title", label: "Tiêu đề giáo án", value: cur.title })}
         <div class="form-row">${T.field({ id: "lp-week", label: "Tuần", type: "number", value: cur.week, attrs: 'min="1" max="40" step="1"' })}${T.field({ id: "lp-grade", label: "Khối lớp", type: "select", options: lv.map((n) => [String(n), `Khối ${n}`]), value: String(cur.grade) })}</div>
-        <div class="form-row">${T.field({ id: "lp-sport", label: "Môn thể thao", type: "select", options: sports.map((s) => [s.id, s.name]), value: cur.sportId })}${T.field({ id: "lp-status", label: "Trạng thái", type: "select", options: STATUS, value: cur.status })}</div>
+        <div class="form-row">${T.field({ id: "lp-sport", label: "Môn thể thao", type: "select", options: T.sportOptions(sports, cur.sportId), value: cur.sportId })}${T.field({ id: "lp-status", label: "Trạng thái", type: "select", options: STATUS, value: cur.status })}</div>
         ${T.field({ id: "lp-dur", label: "Tổng thời lượng (phút)", type: "number", value: cur.durationMinutes, attrs: 'min="10" max="180" step="1"' })}
         <div class="form-group"><span class="form-label" id="lp-moves-label">Video động tác gắn vào giáo án</span>
           <div id="lp-moves" tabindex="-1" role="group" aria-labelledby="lp-moves-label">${moves.filter((m) => m.status === "active" || (cur.moveIds || []).includes(m.id)).map((m) =>
@@ -102,6 +102,7 @@
     const ok = FORM.validate([
       { input: g("lp-title"), check: (x) => (x.length < 5 ? "Tiêu đề tối thiểu 5 ký tự." : "") },
       { input: g("lp-week"), check: (x) => (Number.isInteger(Number(x)) && Number(x) >= 1 && Number(x) <= 40 ? "" : "Tuần từ 1 đến 40.") },
+      { input: g("lp-sport"), check: T.checkSport },
       { input: g("lp-dur"), check: (x) => (Number.isInteger(Number(x)) && Number(x) >= 10 && Number(x) <= 180 ? "" : "Nhập số phút từ 10 đến 180.") },
       { input: g("lp-warm"), check: (x) => (x.length < 5 ? "Mô tả giai đoạn khởi động (tối thiểu 5 ký tự)." : "") },
       { input: g("lp-main"), check: (x) => (x.length < 5 ? "Mô tả giai đoạn luyện tập (tối thiểu 5 ký tự)." : "") },

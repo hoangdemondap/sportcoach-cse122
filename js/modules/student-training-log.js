@@ -207,7 +207,15 @@
     return S.toIsoDate(new Date());
   }
 
+  /** Sửa buổi tập cũ của môn đã tạm ngưng: thêm tạm môn đó vào ô chọn để không phải đổi sang môn khác */
+  function addPausedSport(id) {
+    if (fields.sport.querySelector(`option[value="${id}"]`)) return;
+    fields.sport.insertAdjacentHTML("beforeend", `<option value="${id}" data-paused>${escapeHtml(sportName(id))} (tạm ngưng)</option>`);
+  }
+
   function resetForm() {
+    const paused = fields.sport.querySelector("[data-paused]");
+    if (paused) paused.remove(); // buổi tập mới không ghi cho môn đã tạm ngưng
     const keepSport = fields.sport.value; // giữ môn vừa chọn cho buổi ghi tiếp theo
     form.reset();
     editingId = null;
@@ -366,6 +374,7 @@
     resetForm();
     editingId = id;
     fields.date.value = log.date;
+    addPausedSport(log.sportId);
     fields.sport.value = log.sportId;
     if (log.type) fields.type.value = log.type;
     fields.distance.value = log.distanceMeters;

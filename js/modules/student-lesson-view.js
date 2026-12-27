@@ -682,9 +682,9 @@
       [sports, allMoves, plans] = await Promise.all(["sports", "moves", "lessonPlans"].map((r) => SportCoachAPI.list(r)));
       const level = S.gradeLevel(me.grade);
       // Giáo án của khối mình xếp trước, rồi tới các khối khác (để ôn thêm)
-      const available = plans
-        .filter((p) => p.status === "active")
-        .sort((a, b) => (String(b.grade) === level) - (String(a.grade) === level) || a.week - b.week);
+      const available = S.openPlans(plans, sports).sort(
+        (a, b) => (String(b.grade) === level) - (String(a.grade) === level) || a.week - b.week
+      );
 
       const wanted = Number(new URLSearchParams(window.location.search).get("plan"));
       const requested = plans.find((p) => p.id === wanted);
@@ -692,7 +692,15 @@
         SportCoachUI.renderState(root, "error", 'Giáo án này đã được giáo viên lưu trữ. <a href="./student-lesson-view.html">Mở giáo án hiện hành</a>');
         return;
       }
-      plan = requested || S.pickCurrentPlan(plans, me.grade);
+      if (requested && !S.isSportOpen(sports, requested.sportId)) {
+        SportCoachUI.renderState(
+          root,
+          "error",
+          `Môn ${escapeHtml(sportOf(requested.sportId).name)} đang tạm ngưng nên giáo án này chưa mở được. <a href="./student-lesson-view.html">Mở giáo án hiện hành</a>`
+        );
+        return;
+      }
+      plan = requested || S.pickCurrentPlan(available, me.grade);
       if (!plan) {
         SportCoachUI.renderState(root, "empty", "Hiện chưa có giáo án nào đang mở cho bạn.");
         return;

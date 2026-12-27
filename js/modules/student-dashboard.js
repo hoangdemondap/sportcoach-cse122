@@ -164,7 +164,7 @@
   // ---------- 5a. Giáo án tuần này ----------
   function renderLessonCard() {
     const card = document.getElementById("lesson-card");
-    const plan = S.pickCurrentPlan(data.plans, me.grade);
+    const plan = S.pickCurrentPlan(data.openPlans, me.grade);
     if (!plan) {
       card.innerHTML = `<h2 class="card-title" id="lesson-card-title">Giáo án tuần này</h2>`;
       SportCoachUI.renderState(card.appendChild(document.createElement("div")), "empty", "Giáo viên chưa đăng giáo án cho khối lớp của bạn.");
@@ -229,8 +229,8 @@
   function renderNews(scores) {
     const level = S.gradeLevel(me.grade);
     const items = [];
-    data.plans
-      .filter((p) => p.status === "active" && String(p.grade) === level)
+    data.openPlans
+      .filter((p) => String(p.grade) === level)
       .forEach((p) => items.push({ at: p.updatedAt, title: "Giáo án mới", text: p.title, href: `./student-lesson-view.html?plan=${p.id}` }));
     scores
       .filter((s) => s.status === "completed" && s.gradedAt)
@@ -265,7 +265,9 @@
       );
       const logs = allLogs.filter((l) => Number(l.studentId) === me.id).sort((a, b) => a.date.localeCompare(b.date));
       const scores = allScores.filter((s) => Number(s.studentId) === me.id);
-      data = { sports, plans, logs, users, tournaments };
+      // Môn bị Quản trị tắt: ẩn giáo án và giải sắp tới; điểm, nhật ký và giải đã xong là lịch sử nên vẫn giữ
+      const visibleGames = tournaments.filter((t) => t.status === "completed" || S.isSportOpen(sports, t.sportId));
+      data = { sports, plans, openPlans: S.openPlans(plans, sports), logs, users, tournaments: visibleGames };
 
       const weeks = S.weeklyStats(logs);
       renderGreeting(weeks);
