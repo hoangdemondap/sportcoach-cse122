@@ -79,6 +79,27 @@
     }<span class="form-error" id="${o.id}-error" hidden></span></div>`;
   }
 
+  /** Môn mặc định cho bản ghi mới: môn đầu tiên đang hoạt động ("" nếu Quản trị đã tắt hết). */
+  function firstSportId(sports) {
+    const s = sports.find((x) => x.status === "active");
+    return s ? s.id : "";
+  }
+
+  /**
+   * Lựa chọn cho ô "Môn thể thao": chỉ môn đang hoạt động.
+   * Bản ghi cũ thuộc môn đã tắt vẫn giữ môn đó để khi sửa không bị đổi nhầm sang môn khác.
+   */
+  function sportOptions(sports, currentId) {
+    return sports
+      .filter((s) => s.status === "active" || s.id === currentId)
+      .map((s) => [s.id, s.status === "active" ? s.name : `${s.name} (tạm ngưng)`]);
+  }
+
+  /** Luật kiểm tra ô "Môn thể thao" (trống khi Quản trị đã tắt hết các môn). */
+  function checkSport(value) {
+    return value ? "" : "Chưa có môn nào đang hoạt động.";
+  }
+
   /**
    * Tải dữ liệu + vẽ: hiện "đang tải", chạy fn() (tự vẽ vào el), lỗi thì hiện thông báo + nút Thử lại.
    */
@@ -139,5 +160,5 @@
     return openModal({ title: "Xác nhận", body: `<p class="text-muted">${esc(message)}</p>`, submitLabel: confirmLabel, danger: true });
   }
 
-  global.SportCoachTeacher = { esc, me, levels, level, formatDate, round1, badge, field, load, openModal, confirmBox };
+  global.SportCoachTeacher = { esc, me, levels, level, formatDate, round1, badge, field, firstSportId, sportOptions, checkSport, load, openModal, confirmBox };
 })(window);

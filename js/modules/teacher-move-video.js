@@ -40,12 +40,12 @@
   }
 
   async function openForm(m) {
-    const v = m || { level: "Cơ bản", durationSec: 45, isPublic: true, sportId: sports[0] && sports[0].id };
+    const v = m || { level: "Cơ bản", durationSec: 45, isPublic: true, sportId: T.firstSportId(sports) };
     await T.openModal({
       title: m ? "Sửa video động tác" : "Thêm video động tác",
       wide: true,
       body: T.field({ id: "f-title", label: "Tên động tác", value: v.title }) +
-        `<div class="form-row">${T.field({ id: "f-sport", label: "Môn thể thao", type: "select", options: sports.map((s) => [s.id, s.name]), value: v.sportId })}${T.field({ id: "f-level", label: "Mức độ", type: "select", options: LEVELS.map((x) => [x, x]), value: v.level })}</div>` +
+        `<div class="form-row">${T.field({ id: "f-sport", label: "Môn thể thao", type: "select", options: T.sportOptions(sports, v.sportId), value: v.sportId })}${T.field({ id: "f-level", label: "Mức độ", type: "select", options: LEVELS.map((x) => [x, x]), value: v.level })}</div>` +
         `<div class="form-row">${T.field({ id: "f-dur", label: "Thời lượng (giây)", type: "number", value: v.durationSec, attrs: 'min="1" max="3600" step="1"' })}${T.field({ id: "f-pub", label: "Hiển thị công khai", type: "select", options: [["true", "Có"], ["false", "Không"]], value: String(v.isPublic) })}</div>` +
         T.field({ id: "f-url", label: "Đường dẫn video", value: v.videoUrl, hint: "VD: ../assets/videos/chay-xuat-phat.mp4 hoặc https://…" }) +
         T.field({ id: "f-points", label: "Các ý chính (mỗi dòng một ý)", type: "textarea", rows: 4, value: (v.keyPoints || []).join("\n") }) +
@@ -54,6 +54,7 @@
         const g = (id) => form.querySelector(`#${id}`);
         const ok = FORM.validate([
           { input: g("f-title"), check: (x) => (x.length < 3 ? "Tên động tác tối thiểu 3 ký tự." : "") },
+          { input: g("f-sport"), check: T.checkSport },
           { input: g("f-dur"), check: (x) => (Number.isInteger(Number(x)) && Number(x) >= 1 && Number(x) <= 3600 ? "" : "Nhập số nguyên từ 1 đến 3600.") },
           { input: g("f-url"), check: (x) => (/^(https?:\/\/|\.{1,2}\/)\S+$/.test(x) ? "" : "Nhập đường dẫn http(s) hoặc ../assets/videos/…") },
           { input: g("f-points"), check: (x) => (x ? "" : "Nhập ít nhất một ý chính.") },
